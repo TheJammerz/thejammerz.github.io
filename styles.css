@@ -1664,13 +1664,17 @@ body .lp-foot { padding-bottom: 96px; }
 }
 
 /* Lignes : numero (compteur) + mot */
-.nav .nav-menu li { display: flex; align-items: center; flex: none; min-height: 44px; }
+/* --fs = taille des mots, bornee par la largeur ET la hauteur : les 7 lignes +
+   Reserver tiennent dans 1440 x 900 (Anton : capitales plus hautes que l'apercu,
+   d'ou 71 px ici pour la meme hauteur de lettres que les 84 px de la maquette) */
+.nav .nav-menu li { --fs: clamp(40px, min(7vw, 7.9vh), 96px); display: flex; align-items: center; flex: none; min-height: 44px; }
 .nav .nav-menu li:not(:last-child) { counter-increment: entree; }
 .nav .nav-menu li:not(:last-child)::before {
   content: counter(entree, decimal-leading-zero);
   flex: none; width: 70px;
   font-family: var(--f-body); font-size: 16px; font-weight: 600; letter-spacing: .2em; line-height: 1;
   color: #c9c9d8;
+  transform: translateY(calc(var(--fs) * .07));   /* centre sur les capitales du mot */
 }
 /* Entree des lignes : montee de 14 px + fondu, 60 ms d'ecart, a l'ouverture.
    (fill-mode both : cachees pendant leur delai ; a la fermeture elles restent
@@ -1688,13 +1692,13 @@ body .lp-foot { padding-bottom: 96px; }
 /* Les mots : Anton en capitales, blanc 40 % au repos */
 .nav .nav-menu a:not(.nav-cta) {
   display: inline-block;
-  /* la padding verticale laisse la place aux accents (À, É) peints par background-clip,
-     les marges negatives gardent le pas des lignes */
-  padding: .12em 0 .08em; margin: -.12em 0 -.08em;
+  /* boite = 1,22 em : contient tout le dessin d'Anton (accent de À / É en haut,
+     queue du Q en bas), indispensable au remplissage par background-clip:text,
+     sans deborder sur la ligne voisine */
+  padding: .16em 0 0; margin: 0;
   font-family: var(--f-display-alt); font-weight: 400;
-  /* 7vw borne par la hauteur : les 7 lignes + Reserver tiennent dans 1440 x 900 */
-  font-size: clamp(40px, min(7vw, 8.6vh), 96px);
-  line-height: 1.12; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+  font-size: var(--fs);
+  line-height: 1.06; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
   color: rgba(255,255,255,.4);
 }
 /* Remplissage degrade de gauche a droite au survol / focus (300 ms) :
@@ -1777,7 +1781,7 @@ body.menu-ouvert .nav.scrolled {
 @media (max-width: 767px) {
   .nav .nav-menu { padding-top: 96px; padding-bottom: 32px; }
   .nav .nav-menu li:not(:last-child)::before { width: 48px; font-size: 14px; }
-  .nav .nav-menu a:not(.nav-cta) { font-size: clamp(40px, min(12vw, 6.4vh), 64px); }
+  .nav .nav-menu li { --fs: clamp(40px, min(12vw, 6vh), 64px); }
   .nav .nav-menu li:last-child { padding-top: 24px; }
   .nav .nav-menu .nav-cta { min-height: 56px; }
 }
