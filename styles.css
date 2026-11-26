@@ -1586,3 +1586,202 @@ body .lp-foot { padding-bottom: 96px; }
   overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ====================================================================
+   ----- 25. ATELIER 26/11/2026 : MENU « AFFICHE DE CONCERT » (variante C) -----
+   Accueil seulement (.nav / #navPanel / .hero n'existent que dans index.html).
+   Barre : logo a gauche + pilule « Menu » a droite, a TOUTES les tailles.
+   Clic : un cercle sombre grandit depuis le bouton (clip-path, 500 ms) et
+   montre les 7 entrees en tres gros (Anton), numerotees 01-07.
+   Retour arriere : supprimer ce bloc + le bloc « 5. NAV » de app.js marque
+   « Atelier 26/11 » + les 2 retouches HTML de la barre (id, bouton).
+   ==================================================================== */
+
+/* --- Barre fermee : transparente en haut, fond nuit au defilement (.scrolled gardee) --- */
+.nav .nav-inner { gap: 16px; }
+
+/* Bouton « Menu » : pilule (icone 2 traits + mot). Toujours visible. */
+.nav .nav-burger {
+  display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px;
+  position: relative; z-index: 3;               /* au-dessus du panneau (meme pile que .nav) */
+  width: auto; height: auto; min-height: 46px; min-width: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  color: #fff; font-family: var(--f-body); font-size: 15px; font-weight: 700; line-height: 1;
+  cursor: pointer;
+  transition: background-color .25s ease, border-color .25s ease, width .3s cubic-bezier(.22,1,.36,1), padding .3s cubic-bezier(.22,1,.36,1);
+}
+.nav .nav-burger:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+.nav .nav-burger:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* (l'ancienne regle « .nav-burger span » visait les 3 traits : on la neutralise
+   pour l'icone et le mot, qui sont aussi des <span>) */
+.nav .nav-burger .nav-burger-ico,
+.nav .nav-burger .nav-burger-txt { background: none; opacity: 1; transform: none; transition: none; }
+.nav .nav-burger .nav-burger-txt { display: inline; width: auto; height: auto; }
+.nav .nav-burger-ico { position: relative; display: block; width: 20px; height: 12px; flex: none; }
+.nav .nav-burger-ico span {
+  position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: #fff;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), top .3s cubic-bezier(.22,1,.36,1);
+}
+.nav .nav-burger-ico span:nth-child(1) { top: 0; }
+.nav .nav-burger-ico span:nth-child(2) { top: 10px; }
+/* Ouvert : le bouton devient le rond « × » de 52 px, a la meme place */
+.nav .nav-burger.active {
+  width: 52px; height: 52px; min-height: 52px; padding: 0; gap: 0;
+  background: rgba(255,255,255,.08);
+}
+.nav .nav-burger.active .nav-burger-txt { display: none; }
+.nav .nav-burger.active .nav-burger-ico { width: 18px; height: 18px; transform: none; }
+.nav .nav-burger.active .nav-burger-ico span:nth-child(1) { top: 8px; transform: rotate(45deg); }
+.nav .nav-burger.active .nav-burger-ico span:nth-child(2) { top: 8px; transform: rotate(-45deg); opacity: 1; }
+
+/* Hero : tout l'ecran (svh = hauteur visible sur telephone, barre d'adresse comprise) */
+.hero { min-height: 100vh; min-height: 100svh; }
+
+/* --- Panneau (la liste .nav-menu elle-meme), ferme par defaut a toutes les tailles --- */
+.nav .nav-menu {
+  --mx: calc(100% - 60px); --my: 40px;          /* centre du bouton, recalcule par app.js */
+  position: fixed; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0;
+  margin: 0;
+  padding: 118px max(var(--pad), calc((100% - var(--container)) / 2 + var(--pad))) 56px;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(10,10,20,.94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  counter-reset: entree;
+  visibility: hidden;
+  clip-path: circle(0px at var(--mx) var(--my));
+  /* Fermeture : le cercle se resserre vers le bouton (450 ms), puis le panneau est cache */
+  transition: clip-path .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .45s;
+}
+.nav .nav-menu.open {
+  visibility: visible;
+  clip-path: circle(150% at var(--mx) var(--my));
+  transition: clip-path .5s cubic-bezier(.22,1,.36,1), visibility 0s;
+}
+
+/* Lignes : numero (compteur) + mot */
+.nav .nav-menu li { display: flex; align-items: center; flex: none; min-height: 44px; }
+.nav .nav-menu li:not(:last-child) { counter-increment: entree; }
+.nav .nav-menu li:not(:last-child)::before {
+  content: counter(entree, decimal-leading-zero);
+  flex: none; width: 70px;
+  font-family: var(--f-body); font-size: 16px; font-weight: 600; letter-spacing: .2em; line-height: 1;
+  color: #c9c9d8;
+}
+/* Entree des lignes : montee de 14 px + fondu, 60 ms d'ecart, a l'ouverture.
+   (fill-mode both : cachees pendant leur delai ; a la fermeture elles restent
+   visibles pendant que le cercle se resserre) */
+.nav .nav-menu.open li { animation: navEntree .4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.nav .nav-menu li:nth-child(2) { --i: 1; }
+.nav .nav-menu li:nth-child(3) { --i: 2; }
+.nav .nav-menu li:nth-child(4) { --i: 3; }
+.nav .nav-menu li:nth-child(5) { --i: 4; }
+.nav .nav-menu li:nth-child(6) { --i: 5; }
+.nav .nav-menu li:nth-child(7) { --i: 6; }
+.nav .nav-menu li:nth-child(8) { --i: 7; }
+@keyframes navEntree { from { opacity: 0; transform: translateY(14px); } }
+
+/* Les mots : Anton en capitales, blanc 40 % au repos */
+.nav .nav-menu a:not(.nav-cta) {
+  display: inline-block;
+  /* la padding verticale laisse la place aux accents (À, É) peints par background-clip,
+     les marges negatives gardent le pas des lignes */
+  padding: .12em 0 .08em; margin: -.12em 0 -.08em;
+  font-family: var(--f-display-alt); font-weight: 400;
+  font-size: clamp(40px, min(7vw, 9.5vh), 96px);
+  line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+  color: rgba(255,255,255,.4);
+}
+/* Remplissage degrade de gauche a droite au survol / focus (300 ms) :
+   couche 1 = degrade Jammerz (largeur 0 -> 100 %), couche 2 = blanc 40 % (repos). */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .nav .nav-menu a:not(.nav-cta) {
+    background-image: linear-gradient(90deg, #ff3d2e 0%, #e91e63 55%, #7b2cbf 100%), linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4));
+    background-size: 0% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    transition: background-size .3s cubic-bezier(.22,1,.36,1);
+  }
+  .nav .nav-menu a:not(.nav-cta):hover,
+  .nav .nav-menu a:not(.nav-cta):focus-visible { background-size: 100% 100%, 100% 100%; }
+  /* Section visible (classe .active posee par setActiveLink) : mot plein blanc */
+  .nav .nav-menu a.active:not(.nav-cta) {
+    background-image: linear-gradient(90deg, #ff3d2e 0%, #e91e63 55%, #7b2cbf 100%), linear-gradient(#fff, #fff);
+  }
+}
+.nav .nav-menu a:not(.nav-cta):hover,
+.nav .nav-menu a:not(.nav-cta):focus-visible { color: #fff; }
+.nav .nav-menu a.active:not(.nav-cta) { color: #fff; }
+.nav .nav-menu a:not(.nav-cta):focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 6px; }
+/* Trait degrade 2 px sous le mot de la section visible (l'ancien trait de survol est coupe) */
+.nav .nav-menu a:not(.nav-cta)::after {
+  left: 0; right: auto; bottom: .02em; width: 64px; height: 2px;
+  background: linear-gradient(90deg, #ff3d2e, #e91e63 55%, #7b2cbf);
+  transform: scaleX(0);
+}
+.nav .nav-menu a:not(.nav-cta):hover::after { transform: scaleX(0); }
+.nav .nav-menu a.active:not(.nav-cta)::after { transform: scaleX(1); }
+
+/* « Reserver » : gros bouton degrade, en bas a gauche du panneau */
+.nav .nav-menu li:last-child { margin-top: auto; padding-top: 32px; }
+.nav .nav-menu .nav-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; margin-left: 0;
+  padding: 0 36px !important;
+  font-family: var(--f-body); font-size: 17px; font-weight: 700; line-height: 1;
+}
+.nav .nav-menu .nav-cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Vignette a droite (ordinateur >= 1024 px) : tache degradee rouge / violet,
+   devoilee de gauche a droite (clip-path inset, 400 ms) au survol d'une entree.
+   Pseudo-element : aucun element en plus dans la liste. */
+.nav .nav-menu::after {
+  content: none;
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .nav .nav-menu::after {
+    content: '';
+    position: absolute; top: 50%; right: max(calc(var(--pad) + 52px), calc((100% - var(--container)) / 2 + var(--pad) + 52px));
+    width: 300px; height: 200px; margin-top: -100px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 30% 30%, #ff3d2e, transparent 55%), radial-gradient(circle at 72% 72%, #7b2cbf, transparent 60%), #1a1030;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0 round 16px);
+    transition: clip-path .4s cubic-bezier(.22,1,.36,1);
+  }
+  .nav .nav-menu.survol::after { clip-path: inset(0 0 0 0 round 16px); }
+}
+
+/* Panneau ouvert : la page dessous ne defile plus, WhatsApp est cache
+   (z-index 9990 : il passerait PAR-DESSUS le panneau) */
+html.menu-ouvert, body.menu-ouvert { overflow: hidden; }
+body.menu-ouvert { padding-right: var(--sb, 0px); }
+body.menu-ouvert .nav { right: var(--sb, 0px); }
+body.menu-ouvert .wa-float { visibility: hidden; }
+/* Le flou de .nav.scrolled ferait de la barre le cadre des elements fixes :
+   le panneau serait enferme dans la hauteur de la barre. On le coupe pendant l'ouverture. */
+body.menu-ouvert .nav,
+body.menu-ouvert .nav.scrolled {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  background: transparent; border-bottom-color: transparent;
+}
+
+/* Telephone et tablette : pas de vignette, entrees >= 44 px, numeros plus etroits */
+@media (max-width: 767px) {
+  .nav .nav-menu { padding-top: 96px; padding-bottom: 32px; }
+  .nav .nav-menu li:not(:last-child)::before { width: 48px; font-size: 14px; }
+  .nav .nav-menu li:last-child { padding-top: 24px; }
+  .nav .nav-menu .nav-cta { min-height: 56px; }
+}
+
+/* Reduire les animations : panneau d'un coup (la regle globale coupe deja
+   les transitions), pas de montee des lignes (le delai resterait sinon). */
+@media (prefers-reduced-motion: reduce) {
+  .nav .nav-menu li,
+  .nav .nav-menu.open li { animation: none !important; }
+}

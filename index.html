@@ -547,7 +547,10 @@
       <a href="#hero" class="nav-logo" aria-label="The Jammerz - retour accueil">
         <img src="assets/images/logo-nav.webp" alt="The Jammerz" class="nav-logo-img" width="140" height="112">
       </a>
-      <ul class="nav-menu">
+      <!-- Atelier 26/11/2026 : « menu affiche de concert ». Les 8 liens restent
+           dans le HTML (referencement) ; la liste devient un panneau plein ecran
+           ouvert par le bouton « Menu » (numeros 01-07 = compteur CSS). -->
+      <ul class="nav-menu" id="navPanel">
         <li><a href="#agenda" data-link>Dates</a></li>
         <li><a href="#about" data-link>À propos</a></li>
         <li><a href="#members" data-link>Membres</a></li>
@@ -557,8 +560,9 @@
         <li><a href="#faq" data-link>FAQ</a></li>
         <li><a href="#contact" data-link class="nav-cta">Réserver</a></li>
       </ul>
-      <button class="nav-burger" id="navBurger" aria-label="Menu">
-        <span></span><span></span><span></span>
+      <!-- Ferme : pilule « Menu ». Ouvert : rond « × » (aria-label change en JS). -->
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navPanel">
+        <span class="nav-burger-ico" aria-hidden="true"><span></span><span></span></span><span class="nav-burger-txt">Menu</span>
       </button>
     </div>
   </nav>

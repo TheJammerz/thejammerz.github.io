@@ -82,17 +82,102 @@ document.addEventListener('DOMContentLoaded', () => {
   const navMenu = document.querySelector('.nav-menu');
   const navBurger = document.getElementById('navBurger');
 
-  if (navBurger) {
+  /* Atelier 26/11/2026 : menu « affiche de concert » (variante C).
+     Le bouton « Menu » ouvre un panneau plein ecran : un cercle part du bouton
+     (clip-path en CSS, centre --mx/--my pose ici). Fermeture par le meme bouton
+     devenu « × », par Echap, ou par un clic sur une entree : dans ce cas le
+     cercle se referme D'ABORD (450 ms), puis la page defile vers la section
+     (defilement doux natif + scroll-padding-top du CSS). Focus garde dans le
+     panneau tant qu'il est ouvert ; la page dessous ne defile pas. */
+  if (navBurger && navMenu) {
+    const FERMETURE_MS = 450;
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const liensPanneau = Array.from(navMenu.querySelectorAll('a'));
+    let minuterie = null;
+
+    const estOuvert = () => navMenu.classList.contains('open');
+
+    function placerCentre() {
+      const r = navBurger.getBoundingClientRect();
+      navMenu.style.setProperty('--mx', Math.round(r.left + r.width / 2) + 'px');
+      navMenu.style.setProperty('--my', Math.round(r.top + r.height / 2) + 'px');
+    }
+
+    function ouvrir() {
+      clearTimeout(minuterie);
+      // largeur de la barre de defilement : evite un saut de 8 px quand on la bloque
+      const sb = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.setProperty('--sb', Math.max(0, sb) + 'px');
+      document.documentElement.classList.add('menu-ouvert');
+      document.body.classList.add('menu-ouvert');
+      navBurger.classList.add('active');
+      placerCentre();                       // apres le changement de forme du bouton
+      navMenu.classList.add('open');
+      navBurger.setAttribute('aria-expanded', 'true');
+      navBurger.setAttribute('aria-label', 'Fermer le menu');
+      if (liensPanneau[0]) liensPanneau[0].focus({ preventScroll: true });
+    }
+
+    // suite() : appelee une fois le cercle referme (defilement vers la section)
+    function fermer(suite, rendreFocus) {
+      if (!estOuvert()) return;
+      clearTimeout(minuterie);
+      placerCentre();
+      navMenu.classList.remove('open', 'survol');
+      navBurger.classList.remove('active');
+      navBurger.setAttribute('aria-expanded', 'false');
+      navBurger.setAttribute('aria-label', 'Ouvrir le menu');
+      if (rendreFocus !== false) navBurger.focus({ preventScroll: true });
+      // le flou de la barre et le blocage du defilement restent coupes pendant
+      // que le cercle se resserre (sinon le panneau serait enferme dans la barre)
+      minuterie = setTimeout(() => {
+        document.documentElement.classList.remove('menu-ouvert');
+        document.body.classList.remove('menu-ouvert');
+        if (suite) suite();
+      }, reduit.matches ? 0 : FERMETURE_MS);
+    }
+
     navBurger.addEventListener('click', () => {
-      navBurger.classList.toggle('active');
-      navMenu.classList.toggle('open');
+      if (estOuvert()) fermer(); else ouvrir();
     });
-    navMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navBurger.classList.remove('active');
-        navMenu.classList.remove('open');
+
+    liensPanneau.forEach(a => {
+      a.addEventListener('click', (e) => {
+        if (!estOuvert()) return;            // lien suivi normalement (sans JS actif)
+        const id = a.getAttribute('href');
+        const cible = id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+        if (!cible) { fermer(null, false); return; }
+        e.preventDefault();
+        fermer(() => {
+          if (history.pushState) history.pushState(null, '', id); else location.hash = id;
+          cible.scrollIntoView({ block: 'start' });   // doux via scroll-behavior du CSS
+        }, false);
       });
+      // vignette a droite : devoilee au survol / focus d'une entree (pas de Reserver)
+      if (!a.classList.contains('nav-cta')) {
+        a.addEventListener('mouseenter', () => navMenu.classList.add('survol'));
+        a.addEventListener('mouseleave', () => navMenu.classList.remove('survol'));
+        a.addEventListener('focus', () => {          // focus clavier seulement
+          let clavier = true;
+          try { clavier = a.matches(':focus-visible'); } catch (err) { /* vieux navigateur */ }
+          if (clavier) navMenu.classList.add('survol');
+        });
+        a.addEventListener('blur', () => navMenu.classList.remove('survol'));
+      }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (!estOuvert()) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); fermer(); return; }
+      if (e.key !== 'Tab') return;
+      // piege du focus : bouton « × » + les 8 liens du panneau
+      const cycle = [navBurger].concat(liensPanneau);
+      const i = cycle.indexOf(document.activeElement);
+      if (e.shiftKey && (i <= 0)) { e.preventDefault(); cycle[cycle.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === cycle.length - 1)) { e.preventDefault(); cycle[0].focus(); }
+    });
+
+    window.addEventListener('resize', () => { if (estOuvert()) placerCentre(); }, { passive: true });
   }
 
   // Liens internes : plus AUCUN javascript (01/09/2026).
