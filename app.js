@@ -112,6 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('menu-ouvert');
       navBurger.classList.add('active');
       placerCentre();                       // apres le changement de forme du bouton
+      void getComputedStyle(navMenu).clipPath;  // le cercle part bien du bouton (pas d'une
+                                                // ancienne position qui glisserait)
       navMenu.classList.add('open');
       navBurger.setAttribute('aria-expanded', 'true');
       navBurger.setAttribute('aria-label', 'Fermer le menu');
@@ -180,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cycle[suivant].focus();
     });
 
+    placerCentre();
     window.addEventListener('resize', () => { if (estOuvert()) placerCentre(); }, { passive: true });
   }
 
