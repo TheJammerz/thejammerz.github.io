@@ -111,9 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.classList.add('menu-ouvert');
       document.body.classList.add('menu-ouvert');
       navBurger.classList.add('active');
-      placerCentre();                       // apres le changement de forme du bouton
-      void getComputedStyle(navMenu).clipPath;  // le cercle part bien du bouton (pas d'une
-                                                // ancienne position qui glisserait)
+      // centre du cercle = centre du bouton deja devenu « × » ; pose sans transition
+      // pour que le cercle ne glisse pas depuis une ancienne position
+      navMenu.style.transition = 'none';
+      placerCentre();
+      void getComputedStyle(navMenu).clipPath;
+      navMenu.style.transition = '';
       navMenu.classList.add('open');
       navBurger.setAttribute('aria-expanded', 'true');
       navBurger.setAttribute('aria-label', 'Fermer le menu');
