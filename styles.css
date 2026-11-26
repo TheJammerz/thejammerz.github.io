@@ -1646,7 +1646,7 @@ body .lp-foot { padding-bottom: 96px; }
   position: fixed; inset: 0; z-index: 2;
   display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0;
   margin: 0;
-  padding: 118px max(var(--pad), calc((100% - var(--container)) / 2 + var(--pad))) 56px;
+  padding: clamp(96px, 13vh, 118px) max(var(--pad), calc((100% - var(--container)) / 2 + var(--pad))) clamp(24px, 6vh, 56px);
   overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   background: rgba(10,10,20,.94);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -1691,8 +1691,9 @@ body .lp-foot { padding-bottom: 96px; }
      les marges negatives gardent le pas des lignes */
   padding: .12em 0 .08em; margin: -.12em 0 -.08em;
   font-family: var(--f-display-alt); font-weight: 400;
-  font-size: clamp(40px, min(7vw, 9.5vh), 96px);
-  line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+  /* 7vw borne par la hauteur : les 7 lignes + Reserver tiennent dans 1440 x 900 */
+  font-size: clamp(40px, min(7vw, 8.6vh), 96px);
+  line-height: 1.12; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
   color: rgba(255,255,255,.4);
 }
 /* Remplissage degrade de gauche a droite au survol / focus (300 ms) :
@@ -1775,6 +1776,7 @@ body.menu-ouvert .nav.scrolled {
 @media (max-width: 767px) {
   .nav .nav-menu { padding-top: 96px; padding-bottom: 32px; }
   .nav .nav-menu li:not(:last-child)::before { width: 48px; font-size: 14px; }
+  .nav .nav-menu a:not(.nav-cta) { font-size: clamp(40px, min(12vw, 6.4vh), 64px); }
   .nav .nav-menu li:last-child { padding-top: 24px; }
   .nav .nav-menu .nav-cta { min-height: 56px; }
 }
@@ -1784,4 +1786,5 @@ body.menu-ouvert .nav.scrolled {
 @media (prefers-reduced-motion: reduce) {
   .nav .nav-menu li,
   .nav .nav-menu.open li { animation: none !important; }
+  .nav .nav-menu, .nav .nav-menu.open, .nav .nav-menu::after { transition: none !important; }
 }

@@ -170,11 +170,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!estOuvert()) return;
       if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); fermer(); return; }
       if (e.key !== 'Tab') return;
-      // piege du focus : bouton « × » + les 8 liens du panneau
+      // piege du focus : on fait tourner nous-memes le focus sur « × » + les 8 liens
+      // (le logo, sous le panneau, n'est jamais atteint)
+      e.preventDefault();
       const cycle = [navBurger].concat(liensPanneau);
       const i = cycle.indexOf(document.activeElement);
-      if (e.shiftKey && (i <= 0)) { e.preventDefault(); cycle[cycle.length - 1].focus(); }
-      else if (!e.shiftKey && (i === -1 || i === cycle.length - 1)) { e.preventDefault(); cycle[0].focus(); }
+      const n = cycle.length;
+      const suivant = i === -1 ? (e.shiftKey ? n - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + n) % n;
+      cycle[suivant].focus();
     });
 
     window.addEventListener('resize', () => { if (estOuvert()) placerCentre(); }, { passive: true });
