@@ -1780,7 +1780,7 @@ body.menu-ouvert .nav.scrolled {
 /* Telephone et tablette : pas de vignette, entrees >= 44 px, numeros plus etroits */
 @media (max-width: 767px) {
   .nav .nav-menu { padding-top: 96px; padding-bottom: 32px; }
-  .nav .nav-menu li:not(:last-child)::before { width: 48px; font-size: 14px; }
+  .nav .nav-menu li:not(:last-child)::before { width: 48px; }   /* numeros gardes a 16 px (EX-8) */
   .nav .nav-menu li { --fs: clamp(40px, min(12vw, 6vh), 64px); }
   .nav .nav-menu li:last-child { padding-top: 24px; }
   .nav .nav-menu .nav-cta { min-height: 56px; }
