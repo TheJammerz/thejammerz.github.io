@@ -51,6 +51,10 @@
        script en bas de page ne fait qu'allumer l'entree de la section lue. */
     :root { --jz-nav-h: 84px; }                 /* hauteur de .lp-nav (logo 44 px / bouton + 2 x 12 px) */
     html { scroll-padding-top: 0; }             /* remplace par scroll-margin-top sur les sections */
+    /* body a overflow-x:hidden dans styles.css : il devient alors un conteneur de defilement et
+       position:sticky ne colle plus (ni .lp-nav, ni le sommaire). clip coupe pareil sans ce defaut
+       (meme correctif que les landings, p-jam-landings). */
+    body { overflow-x: clip; }
     .lp-sec { scroll-margin-top: calc(var(--jz-nav-h) + 16px); }
     .jz-legal .lp-sec .container { max-width: none; padding-left: 0; padding-right: 0; }
     .jz-legal__texte { min-width: 0; }
