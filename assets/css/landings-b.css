@@ -17,6 +17,14 @@
    de nos animations n'y existe, donc rien ne reste masque.)
    ===================================================================== */
 
+/* ---------- 0. DEFILEMENT ----------
+   styles.css met body en overflow-x:hidden, ce qui fait du <body> un conteneur
+   de defilement qui ne defile jamais : la barre .lp-nav (sticky dans le <style>
+   de chaque page) ne collait plus, et animation-timeline:view() n'avait aucun
+   effet. overflow-x:clip coupe pareil sans creer de conteneur. Navigateur qui
+   ne connait pas clip (avant Safari 16) : la ligne est ignoree = comme avant. */
+body { overflow-x: clip; }
+
 /* ---------- 1. HERO EN PHOTO ---------- */
 .lp-hero.lp-hero--photo {
   position: relative;
@@ -64,7 +72,8 @@
 
 /* Ligne de contexte (ville · secteur), seulement sur les pages villes */
 .lp-hero--photo .lp-kicker {
-  margin: 0 0 14px;
+  /* marge > debord du dessin d'Anton au-dessus du titre (aucun contact) */
+  margin: 0 0 clamp(18px, 2.2vw, 30px);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -77,7 +86,7 @@
 /* Titre : h1 actuel, mot pour mot, en tres gros */
 .lp-hero.lp-hero--photo h1 {
   font-size: clamp(44px, 7.6vw, 110px);
-  line-height: 1.04;
+  line-height: 1.08;                /* interligne d'origine du h1 des landings */
   letter-spacing: .005em;
   text-transform: uppercase;
   margin: 0 0 22px;
@@ -186,7 +195,7 @@
   font-size: clamp(34px, 4vw, 64px);
   line-height: 1;
   color: #fff;
-  margin-bottom: 6px;
+  margin-bottom: .32em;             /* le dessin d'Anton deborde de la ligne : pas de contact avec le texte dessous */
 }
 .lp-tile--chiffre b.lpb-court { font-size: clamp(28px, 3vw, 44px); }
 .lp-tile--chiffre span { font-size: 13px; line-height: 1.35; color: #ffd6e0; }
