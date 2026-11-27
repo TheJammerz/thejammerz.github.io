@@ -208,7 +208,7 @@ body { overflow-x: clip; }
     padding: 110px 0 40px;
   }
   /* a 44 px, la queue du Q d'Anton frole les accents de la ligne suivante : un peu plus d'air */
-  .lp-hero.lp-hero--photo h1 { line-height: 1.2; }
+  .lp-hero.lp-hero--photo h1 { line-height: 1.24; }
   .lp-bento {
     grid-template-columns: 1fr;
     grid-template-rows: none;
