@@ -24,7 +24,17 @@
     .box{max-width:780px;width:100%;display:flex;flex-direction:column;align-items:center}  /* 780 : le titre tient sur une ligne a 56 px, comme l apercu */
 
     /* --- Vinyle (decor, aria-hidden) : 250 px, 200 px sur telephone --- */
-    .vinyle{--d:250px;position:relative;width:var(--d);height:var(--d);outline:none;-webkit-tap-highlight-color:transparent}
+    .vinyle{--d:250px;position:relative;width:var(--d);height:var(--d)}
+    /* Deux zones d'appui invisibles (ecran tactile seulement) posees sur le disque. Celle qui a le focus laisse
+       passer le doigt (pointer-events:none) : l'appui suivant tombe sur l'autre, le focus change de zone et une
+       animation NEUVE repart -> un tour a CHAQUE appui, sans script, meme sur iPhone (ou toucher le texte ne retire
+       pas le focus). tabindex=-1 : jamais atteintes au clavier. */
+    .appui{position:absolute;inset:0;display:none;outline:none;-webkit-tap-highlight-color:transparent}
+    @media (hover:none){
+      .appui{display:block}
+      .appui-a{z-index:2} .appui-b{z-index:1}
+      .appui:focus{pointer-events:none}
+    }
     .disc{position:absolute;inset:0;border-radius:50%;
           background:repeating-radial-gradient(circle at center,#17172a 0 2px,#0c0c18 2px 4px);
           box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -40,15 +50,16 @@
     /* Rotation lente (60 deg/s = un tour en 6 s). En pause par defaut : quand la souris part,
        le disque s'arrete LA OU IL EST (pas de retour a zero, donc pas d'a-coup). */
     @keyframes tourne{to{transform:rotate(360deg)}}
+    @keyframes tourne-b{to{transform:rotate(360deg)}}  /* meme tour, autre nom : force une animation neuve a l'appui suivant */
     @media (prefers-reduced-motion:no-preference){
       .disc{animation:tourne 6s linear infinite paused}
       @media (hover:hover){ .vinyle:hover .disc{animation-play-state:running} }
-      /* Ecran tactile : un appui donne le focus au disque (tabindex=-1, jamais atteint au clavier)
-         -> un seul tour lent, puis arret. Hors focus : AUCUNE animation (pas l'infinie en pause),
-         pour qu'a chaque nouveau focus une animation NEUVE reparte de 0 (sinon un seul tour par chargement). */
+      /* Ecran tactile : chaque appui donne le focus a une zone d'appui -> un tour lent, puis arret.
+         Hors focus : AUCUNE animation (pas l'infinie en pause, qui ne donnait qu'un tour par chargement). */
       @media (hover:none){
         .disc{animation:none}
-        .vinyle:focus .disc{animation:tourne 6s linear 1}
+        .appui-a:focus ~ .disc{animation:tourne 6s linear 1}
+        .appui-b:focus ~ .disc{animation:tourne-b 6s linear 1}
       }
     }
 
@@ -87,7 +98,8 @@
 <body>
   <main class="box">
     <!-- Decor : le vinyle et le bras ne prennent jamais le focus au clavier (tabindex=-1 : seulement l'appui tactile) -->
-    <div class="vinyle rise" style="--i:0" tabindex="-1" aria-hidden="true">
+    <div class="vinyle rise" style="--i:0" aria-hidden="true">
+      <span class="appui appui-a" tabindex="-1"></span><span class="appui appui-b" tabindex="-1"></span>
       <div class="disc">
         <div class="etiquette"><span>THE</span><span>JAMMERZ</span></div>
         <div class="trou"></div>
