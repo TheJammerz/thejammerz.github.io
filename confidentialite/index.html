@@ -99,6 +99,7 @@
                           transform: rotate(45deg); transition: transform .2s ease; }
     .jz-sommaire-mobile[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
     .jz-sommaire-mobile ol { padding: 0 18px 10px; }
+    .jz-sommaire-mobile:not([open]) ol { display: none; }   /* ferme = rien a mesurer ni a lire */
     .jz-sommaire-mobile a { padding: 11px 0 11px 14px; font-size: 15px; border-top: 1px solid rgba(255,255,255,.06); }
 
     /* Ordinateur (>= 1024 px) : 2 colonnes, sommaire collant sous la barre du haut */
