@@ -86,7 +86,7 @@ body { overflow-x: clip; }
 /* Titre : h1 actuel, mot pour mot, en tres gros */
 .lp-hero.lp-hero--photo h1 {
   font-size: clamp(44px, 7.6vw, 110px);
-  line-height: 1.08;                /* interligne d'origine du h1 des landings */
+  line-height: 1.14;                /* capitales accentuees (À, É) sous un Q : >= 3 px d'air entre les lignes */
   letter-spacing: .005em;
   text-transform: uppercase;
   margin: 0 0 22px;
