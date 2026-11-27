@@ -44,8 +44,12 @@
       .disc{animation:tourne 6s linear infinite paused}
       @media (hover:hover){ .vinyle:hover .disc{animation-play-state:running} }
       /* Ecran tactile : un appui donne le focus au disque (tabindex=-1, jamais atteint au clavier)
-         -> un seul tour lent, puis arret. */
-      @media (hover:none){ .vinyle:focus .disc{animation:tourne 6s linear 1 running} }
+         -> un seul tour lent, puis arret. Hors focus : AUCUNE animation (pas l'infinie en pause),
+         pour qu'a chaque nouveau focus une animation NEUVE reparte de 0 (sinon un seul tour par chargement). */
+      @media (hover:none){
+        .disc{animation:none}
+        .vinyle:focus .disc{animation:tourne 6s linear 1}
+      }
     }
 
     .pastille{display:inline-block;margin-top:34px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
@@ -57,7 +61,8 @@
     .links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
     a.btn{min-height:52px;padding:12px 28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
           font-weight:600;font-size:16px;line-height:1.25;text-decoration:none;color:#fff;border:1px solid transparent;
-          background:linear-gradient(90deg,#ff3d2e,#e91e63 55%,#7b2cbf);box-shadow:0 12px 32px rgba(233,30,99,.28);
+          background:linear-gradient(90deg,#ff3d2e,#e91e63 55%,#7b2cbf);background-origin:border-box;  /* degrade sous la bordure transparente : pas de lisere de 1 px qui se repete */
+          box-shadow:0 12px 32px rgba(233,30,99,.28);
           transition:filter .2s ease,background-color .2s ease,border-color .2s ease}
     a.btn svg{width:16px;height:16px;flex:none}
     a.btn:hover{filter:brightness(1.08)}
