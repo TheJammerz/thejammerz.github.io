@@ -77,6 +77,7 @@
                 font-size: 26px; color: var(--c-pink); line-height: 1.1; margin-bottom: 4px; }
     .z-fait span { font-size: 13px; color: var(--c-text-dim); }
   </style>
+  <link rel="stylesheet" href="/assets/css/landings-b.css?v=20261127">
 
   <script type="application/ld+json">
 {
@@ -223,9 +224,16 @@
     </div>
   </nav>
 
-  <header class="lp-hero">
+  <header class="lp-hero lp-hero--photo">
+    <div class="lp-hero__photo">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/assets/images/live/hero-percussions-tel-720.webp 720w, /assets/images/live/hero-percussions-tel-1080.webp 1080w" sizes="100vw" width="1080" height="1350">
+        <img src="/assets/images/live/hero-percussions-1440.webp" srcset="/assets/images/live/hero-percussions-720.webp 720w, /assets/images/live/hero-percussions-1440.webp 1440w, /assets/images/live/hero-percussions-2560.webp 2560w" sizes="100vw"
+             width="1440" height="720" alt="Un musicien de The Jammerz aux percussions" fetchpriority="high" decoding="async" style="--lpb-pos:50% 35%">
+      </picture>
+    </div>
     <div class="container">
-      <h1>O&#249; le groupe<br>se d&#233;place</h1>
+      <h1><span class="lpb-w" style="--i:0">O&#249;</span> <span class="lpb-w" style="--i:1">le</span> <span class="lpb-w" style="--i:2">groupe</span><br><span class="lpb-w" style="--i:3">se</span> <span class="lpb-w" style="--i:4">d&#233;place</span></h1>
       <p class="lead">The&nbsp;Jammerz part de <strong>Bayonne</strong> et joue dans un rayon
         d&#8217;environ <strong>1&nbsp;h&nbsp;30 de route</strong> : tout le Pays Basque,
         tout le Sud des Landes, et jusqu&#8217;au B&#233;arn. Voici les temps de route,
