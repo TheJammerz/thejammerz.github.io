@@ -503,9 +503,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lieu) morceaux.push(lieu.slice(0, 80));
         const mots = val('nom').split(/\s+/).filter(Boolean);
         if (mots.length) morceaux.push(mots.length > 1
-          ? mots[0].slice(0, 40) + ' ' + mots[mots.length - 1].charAt(0).toUpperCase() + '.'
+          ? mots[0].slice(0, 40) + '\u00a0' + mots[mots.length - 1].charAt(0).toUpperCase() + '.'
           : mots[0].slice(0, 40));
-        if (morceaux.length) sessionStorage.setItem(CLE_RECAP, morceaux.join(' · '));
+        // espaces insecables : « Marie D. » et le point median ne se separent jamais a la coupure de ligne
+        if (morceaux.length) sessionStorage.setItem(CLE_RECAP, morceaux.join('\u00a0· '));
         else sessionStorage.removeItem(CLE_RECAP);
       } catch (err) { /* stockage indisponible : le billet s'affichera sans recap */ }
 
