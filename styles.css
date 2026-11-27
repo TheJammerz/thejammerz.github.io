@@ -1837,7 +1837,7 @@ body.menu-ouvert .nav.scrolled {
   color: #fff;
   white-space: nowrap;
 }
-/* Focus : halo rose #e91e63 (5:1 sur le fond du billet) */
+/* Focus : halo rose #e91e63 (4:1 mesure sur le fond du billet, exige >= 3:1) */
 .jz-billet .form-field input:focus,
 .jz-billet .form-field select:focus,
 .jz-billet .form-field textarea:focus {
