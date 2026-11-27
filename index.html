@@ -518,7 +518,11 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&family=Montserrat:wght@300;400;500;600;700;900&display=swap"></noscript>
 
   <!-- Styles -->
+<<<<<<< ours
   <link rel="stylesheet" href="styles.css?v=20261126">
+=======
+  <link rel="stylesheet" href="styles.css?v=20261127-contact">
+>>>>>>> theirs
 
   <!-- Sans JavaScript, le loader plein ecran laisserait un ecran noir : on le neutralise -->
   <noscript><style>.loader{display:none !important}</style></noscript>
@@ -1368,7 +1372,9 @@
           </div>
         </div>
 
-        <form class="contact-form" id="contactForm" action="https://formsubmit.co/thejammerz64@gmail.com" method="POST" data-reveal>
+        <form class="contact-form jz-billet" id="contactForm" action="https://formsubmit.co/thejammerz64@gmail.com" method="POST" data-reveal>
+          <!-- Atelier 27/11 (contact B) : talon du billet, decoratif (le titre de la section reste le h2) -->
+          <div class="jz-billet__talon" aria-hidden="true"><span class="jz-billet__mention">Demande de devis</span></div>
           <!-- Formsubmit config (hidden inputs) -->
           <input type="hidden" name="_subject" value="🎵 Nouvelle demande contact - The Jammerz">
           <input type="hidden" name="_template" value="table">
@@ -1481,16 +1487,29 @@
     </div>
   </footer>
 
-  <!-- Toast confirmation -->
-  <div class="toast" id="toast">
-    <span class="toast-icon">✓</span>
-    <span class="toast-text">Demande envoyée — on revient vers vous très vite !</span>
+  <!-- Confirmation d'envoi (atelier 27/11, contact B) : le « billet imprime ».
+       Jamais visible ni lisible sans ?sent=1 (visibility:hidden hors .show). Rempli par app.js (section 9). -->
+  <div class="jz-bi" id="toast" role="status" aria-live="polite">
+    <div class="jz-bi__fente" aria-hidden="true"></div>
+    <div class="jz-bi__papier">
+      <span class="jz-bi__tampon" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 2.2"/><path d="M12.5 20.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="jz-bi__corps">
+        <span class="jz-bi__entete">Demande de devis</span>
+        <p class="jz-bi__recap" hidden></p>
+        <p class="jz-bi__texte">Demande envoyée — on revient vers vous très vite !</p>
+      </div>
+      <button type="button" class="jz-bi__fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
   </div>
 
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<<<<<<< ours
   <script src="app.js?v=20261126" defer></script>
+=======
+  <script src="app.js?v=20261127-contact" defer></script>
+>>>>>>> theirs
 
   <!-- Bouton WhatsApp flottant -->
   <a class="wa-float" href="https://wa.me/33671857524?text=Bonjour%20%21%20Je%20vous%20%C3%A9cris%20depuis%20votre%20site%20%3A%20j%E2%80%99aimerais%20vous%20faire%20jouer."

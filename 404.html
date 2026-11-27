@@ -15,31 +15,92 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap"></noscript>
   <style>
+    /* Atelier esthetique 27/11/2026 (p-jam-contact-404-legal, variante B « le disque a saute »).
+       Page autonome : AUCUN script, tout en CSS (rotation du vinyle au survol, cascade d'entree). */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;background:#0a0a14;color:#f4f4f8;
-         min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;line-height:1.6}
-    .box{max-width:560px}
-    img{max-width:220px;height:auto;margin:0 auto 32px;display:block}
-    h1{font-size:clamp(28px,6vw,44px);font-weight:800;margin-bottom:16px;
-       background:linear-gradient(135deg,#ff3d2e 0%,#e91e63 50%,#7b2cbf 100%);
-       -webkit-background-clip:text;background-clip:text;color:transparent}
-    p{color:#b4b4c4;margin-bottom:32px}
-    .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-    a.btn{padding:14px 26px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;
-          background:linear-gradient(135deg,#ff3d2e 0%,#e91e63 50%,#7b2cbf 100%)}
-    a.ghost{background:none;border:1px solid rgba(255,255,255,.2);color:#f4f4f8}
+    body{font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;color:#f4f4f8;line-height:1.6;
+         min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 24px;
+         background:radial-gradient(ellipse 70% 60% at 50% 40%,#1b1230 0%,#0a0a14 65%) fixed,#0a0a14}
+    .box{max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center}
+
+    /* --- Vinyle (decor, aria-hidden) : 250 px, 200 px sur telephone --- */
+    .vinyle{--d:250px;position:relative;width:var(--d);height:var(--d);outline:none;-webkit-tap-highlight-color:transparent}
+    .disc{position:absolute;inset:0;border-radius:50%;
+          background:repeating-radial-gradient(circle at center,#17172a 0 2px,#0c0c18 2px 4px);
+          box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+    .etiquette{position:absolute;left:50%;top:50%;width:41.6%;height:41.6%;transform:translate(-50%,-50%);border-radius:50%;
+               background:radial-gradient(circle at 35% 30%,#7b2cbf,#e91e63 50%,#ff3d2e);
+               display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+               font:800 13px/1 'Montserrat',-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;color:#fff;
+               text-shadow:0 1px 4px rgba(0,0,0,.45)}
+    .trou{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#0a0a14}
+    /* Bras de platine pose en haut a droite (memes proportions que l'apercu : 130/250, -10/250, 140/250, 170/250) */
+    .bras{position:absolute;left:52%;top:-4%;width:56%;height:68%;pointer-events:none}
+
+    /* Rotation lente (60 deg/s = un tour en 6 s). En pause par defaut : quand la souris part,
+       le disque s'arrete LA OU IL EST (pas de retour a zero, donc pas d'a-coup). */
+    @keyframes tourne{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:no-preference){
+      .disc{animation:tourne 6s linear infinite paused}
+      @media (hover:hover){ .vinyle:hover .disc{animation-play-state:running} }
+      /* Ecran tactile : un appui donne le focus au disque (tabindex=-1, jamais atteint au clavier)
+         -> un seul tour lent, puis arret. */
+      @media (hover:none){ .vinyle:focus .disc{animation:tourne 6s linear 1 running} }
+    }
+
+    .pastille{display:inline-block;margin-top:34px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+              font-size:14px;line-height:1.3;color:#ffd5cf}
+    h1{margin-top:18px;font-size:clamp(28px,6vw,56px);line-height:1.1;font-weight:800;letter-spacing:-.02em;
+       background:linear-gradient(90deg,#ff3d2e,#e91e63 55%,#7b2cbf);-webkit-background-clip:text;background-clip:text;color:transparent;
+       padding-bottom:.08em}
+    p.lead{margin-top:20px;max-width:540px;font-size:clamp(16px,2.2vw,18px);line-height:1.55;color:#b4b4c4}
+    .links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
+    a.btn{min-height:52px;padding:12px 28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+          font-weight:600;font-size:16px;line-height:1.25;text-decoration:none;color:#fff;border:1px solid transparent;
+          background:linear-gradient(90deg,#ff3d2e,#e91e63 55%,#7b2cbf);box-shadow:0 12px 32px rgba(233,30,99,.28);
+          transition:filter .2s ease,background-color .2s ease,border-color .2s ease}
+    a.btn svg{width:16px;height:16px;flex:none}
+    a.btn:hover{filter:brightness(1.08)}
+    a.ghost{background:transparent;box-shadow:none;border-color:rgba(255,255,255,.14);color:#f4f4f8}
+    a.ghost:hover{filter:none;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+    a.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+    /* Entree en cascade : disque, pastille, titre, phrase, boutons (fondu + 12 px, 400 ms, 60 ms d'ecart) */
+    @keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:no-preference){
+      .rise{animation:monte .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+    }
+
+    /* Telephone */
+    @media (max-width:600px){ .vinyle{--d:200px} .etiquette{font-size:11px;gap:11px} }
+    @media (max-width:479px){
+      .links{flex-direction:column;align-items:stretch;width:100%}
+      a.btn{width:100%}
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <img src="/assets/images/logo-720.webp" alt="The Jammerz" width="720" height="576">
-    <h1>Cette page n'existe pas</h1>
-    <p>Le lien est peut-être ancien, ou la page a changé d'adresse. Tout se retrouve depuis l'accueil.</p>
-    <div class="links">
-      <a class="btn" href="/">Retour à l'accueil</a>
+  <main class="box">
+    <!-- Decor : le vinyle et le bras ne prennent jamais le focus au clavier (tabindex=-1 : seulement l'appui tactile) -->
+    <div class="vinyle rise" style="--i:0" tabindex="-1" aria-hidden="true">
+      <div class="disc">
+        <div class="etiquette"><span>THE</span><span>JAMMERZ</span></div>
+        <div class="trou"></div>
+      </div>
+      <svg class="bras" viewBox="0 0 140 170" fill="none" stroke="#d7dbe7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M120 14 L80 96 L58 112"/>
+        <circle cx="120" cy="14" r="9" fill="#d7dbe7" stroke="none"/>
+        <rect x="46" y="104" width="22" height="14" rx="3" fill="#d7dbe7" stroke="none"/>
+      </svg>
+    </div>
+    <p class="pastille rise" style="--i:1">le disque a sauté</p>
+    <h1 class="rise" style="--i:2">Cette page n'existe pas</h1>
+    <p class="lead rise" style="--i:3">Le lien est peut-être ancien, ou la page a changé d'adresse. Tout se retrouve depuis l'accueil.</p>
+    <div class="links rise" style="--i:4">
+      <a class="btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Retour à l'accueil</a>
       <a class="btn ghost" href="/#agenda">Prochaines dates</a>
       <a class="btn ghost" href="/#contact">Nous contacter</a>
     </div>
-  </div>
+  </main>
 </body>
 </html>

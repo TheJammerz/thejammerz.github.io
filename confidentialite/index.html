@@ -21,7 +21,8 @@
   <link rel="stylesheet" href="/styles.css">
 
   <style>
-    /* Page autonome : aucun JS, donc rien qui depende de GSAP ni du loader. */
+    /* Page autonome : rien qui depende de GSAP ni du loader (seul JS : le petit script
+       d'allumage du sommaire en bas de page, facultatif). */
     .lp-nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,20,.88);
               backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.07); }
     .lp-nav-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px;
@@ -43,6 +44,71 @@
     .lp-foot { padding: 36px 0 56px; border-top: 1px solid rgba(255,255,255,.07);
                color: var(--c-text-dim); font-size: 14px; }
     .lp-foot a { color: var(--c-pink); text-decoration: underline; }
+
+    /* ---- Atelier esthetique 27/11/2026 (p-jam-contact-404-legal, variante B) ----
+       Sommaire collant a gauche (ordinateur) / liste deroulante (telephone), barre de lecture.
+       Tout marche sans JS (ancres, <details>, barre en CSS si le navigateur sait) ; le petit
+       script en bas de page ne fait qu'allumer l'entree de la section lue. */
+    :root { --jz-nav-h: 84px; }                 /* hauteur de .lp-nav (logo 44 px / bouton + 2 x 12 px) */
+    html { scroll-padding-top: 0; }             /* remplace par scroll-margin-top sur les sections */
+    .lp-sec { scroll-margin-top: calc(var(--jz-nav-h) + 16px); }
+    .jz-legal .lp-sec .container { max-width: none; padding-left: 0; padding-right: 0; }
+    .jz-legal__texte { min-width: 0; }
+
+    /* Barre de lecture (3 px, degrade) collee sous la barre du haut */
+    .jz-lecture { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none;
+                  transform-origin: 0 50%; transform: scaleX(0); display: none;
+                  background: linear-gradient(90deg, #ff3d2e, #e91e63 50%, #7b2cbf); }
+    @keyframes jz-lecture { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @supports (animation-timeline: scroll()) {
+      .jz-lecture { display: block; animation: jz-lecture linear both; animation-timeline: scroll(root block); }
+    }
+    html.jz-lecture-js .jz-lecture { display: block; }   /* navigateur sans animation-timeline : le script la fait avancer */
+
+    /* Sommaire : gris #b4b4c4, entree de la section lue en blanc + trait degrade */
+    .jz-sommaire__titre { font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+                          color: var(--c-text-dim); margin-bottom: 12px; }
+    .jz-sommaire ol, .jz-sommaire-mobile ol { list-style: none; margin: 0; padding: 0; }
+    .jz-sommaire a, .jz-sommaire-mobile a { position: relative; display: block; color: var(--c-text-dim);
+                          text-decoration: none; line-height: 1.35; transition: color .2s ease; }
+    .jz-sommaire a { padding: 8px 8px 8px 16px; font-size: 14px; border-radius: 6px; }
+    .jz-sommaire a::before, .jz-sommaire-mobile a::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+                          width: 3px; border-radius: 3px; opacity: 0; transform: scaleY(.4);
+                          background: linear-gradient(180deg, #ff3d2e, #e91e63 50%, #7b2cbf);
+                          transition: opacity .25s ease, transform .25s ease; }
+    .jz-sommaire a:hover, .jz-sommaire-mobile a:hover { color: #fff; }
+    .jz-sommaire a[aria-current="true"], .jz-sommaire-mobile a[aria-current="true"] { color: #fff; }
+    .jz-sommaire a[aria-current="true"]::before, .jz-sommaire-mobile a[aria-current="true"]::before { opacity: 1; transform: none; }
+    .jz-sommaire a:focus-visible, .jz-sommaire-mobile a:focus-visible,
+    .jz-sommaire-mobile summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    /* Telephone / tablette (< 1024 px) : liste deroulante « Sommaire » en haut du texte, fermee */
+    .jz-sommaire { display: none; }
+    .jz-sommaire-mobile { margin: 4px 0 28px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px;
+                          background: rgba(255,255,255,.03); }
+    .jz-sommaire-mobile summary { list-style: none; cursor: pointer; min-height: 48px; padding: 12px 18px;
+                          display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                          font-weight: 700; font-size: 15px; color: var(--c-text); }
+    .jz-sommaire-mobile summary::-webkit-details-marker { display: none; }
+    .jz-sommaire-mobile summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-top: -4px;
+                          border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+                          transform: rotate(45deg); transition: transform .2s ease; }
+    .jz-sommaire-mobile[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    .jz-sommaire-mobile ol { padding: 0 18px 10px; }
+    .jz-sommaire-mobile a { padding: 11px 0 11px 14px; font-size: 15px; border-top: 1px solid rgba(255,255,255,.06); }
+
+    /* Ordinateur (>= 1024 px) : 2 colonnes, sommaire collant sous la barre du haut */
+    @media (min-width: 1024px) {
+      .jz-legal { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; align-items: start; }
+      .jz-sommaire { display: block; position: sticky; top: calc(var(--jz-nav-h) + 24px); padding: 40px 0 24px;
+                     max-height: calc(100vh - var(--jz-nav-h) - 24px); overflow-y: auto; }
+      .jz-sommaire-mobile { display: none; }
+    }
+    /* Reduire les animations : defilement du sommaire instantane (la barre de lecture reste) */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .jz-sommaire a::before, .jz-sommaire-mobile a::before, .jz-sommaire-mobile summary::after { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -54,6 +120,7 @@
       </a>
       <a href="/#contact" class="btn btn-primary">Demander un devis</a>
     </div>
+    <div class="jz-lecture" aria-hidden="true"></div>
   </nav>
 
   <header class="lp-hero">
@@ -63,14 +130,42 @@
     </div>
   </header>
 
-  <section class="lp-sec">
+  <!-- Atelier 27/11 (variante B) : sommaire + texte -->
+  <div class="jz-legal container">
+    <nav class="jz-sommaire" aria-label="Sommaire">
+      <p class="jz-sommaire__titre">Sommaire</p>
+      <ol>
+        <li><a href="#qui-est-responsable">Qui est responsable</a></li>
+        <li><a href="#ce-que-nous-collectons">Ce que nous collectons</a></li>
+        <li><a href="#a-quoi-ca-sert">À quoi ça sert</a></li>
+        <li><a href="#par-ou-passent">Par où passent les données</a></li>
+        <li><a href="#combien-de-temps">Combien de temps</a></li>
+        <li><a href="#vos-droits">Vos droits</a></li>
+        <li><a href="#avis-google">Avis Google affichés sur le site</a></li>
+      </ol>
+    </nav>
+    <div class="jz-legal__texte">
+      <details class="jz-sommaire-mobile">
+        <summary>Sommaire</summary>
+        <ol>
+          <li><a href="#qui-est-responsable">Qui est responsable</a></li>
+          <li><a href="#ce-que-nous-collectons">Ce que nous collectons</a></li>
+          <li><a href="#a-quoi-ca-sert">À quoi ça sert</a></li>
+          <li><a href="#par-ou-passent">Par où passent les données</a></li>
+          <li><a href="#combien-de-temps">Combien de temps</a></li>
+          <li><a href="#vos-droits">Vos droits</a></li>
+          <li><a href="#avis-google">Avis Google affichés sur le site</a></li>
+        </ol>
+      </details>
+
+  <section class="lp-sec" id="qui-est-responsable">
     <div class="container">
       <h2>Qui est responsable</h2>
       <p>Le site est édité par <strong>The Jammerz</strong>, groupe de musique live basé à Bayonne (Pays Basque, France). Contact&nbsp;: <a href="mailto:thejammerz64@gmail.com">thejammerz64@gmail.com</a>.</p>
     </div>
   </section>
 
-  <section class="lp-sec">
+  <section class="lp-sec" id="ce-que-nous-collectons">
     <div class="container">
       <h2>Ce que nous collectons</h2>
       <p>Uniquement ce que vous nous écrivez vous-même dans le formulaire de contact du site&nbsp;:</p>
@@ -85,14 +180,14 @@
     </div>
   </section>
 
-  <section class="lp-sec">
+  <section class="lp-sec" id="a-quoi-ca-sert">
     <div class="container">
       <h2>À quoi ça sert</h2>
       <p>À une seule chose&nbsp;: vous répondre et établir un devis pour votre événement. Vos coordonnées ne sont ni vendues, ni louées, ni transmises à un tiers à des fins commerciales.</p>
     </div>
   </section>
 
-  <section class="lp-sec">
+  <section class="lp-sec" id="par-ou-passent">
     <div class="container">
       <h2>Par où passent les données</h2>
       <p>Le formulaire de contact est acheminé par le service <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>, qui transforme l'envoi en e-mail. Ce message arrive ensuite dans la boîte Gmail <a href="mailto:thejammerz64@gmail.com">thejammerz64@gmail.com</a>, hébergée par Google.</p>
@@ -101,14 +196,14 @@
     </div>
   </section>
 
-  <section class="lp-sec">
+  <section class="lp-sec" id="combien-de-temps">
     <div class="container">
       <h2>Combien de temps</h2>
       <p>Les demandes de devis restent dans notre boîte mail le temps nécessaire au suivi de la demande, et au maximum <strong>trois ans</strong> après le dernier échange. Passé ce délai, elles sont supprimées.</p>
     </div>
   </section>
 
-  <section class="lp-sec">
+  <section class="lp-sec" id="vos-droits">
     <div class="container">
       <h2>Vos droits</h2>
       <p>Vous pouvez à tout moment demander l'accès, la rectification ou la suppression des informations que vous nous avez transmises, ainsi que vous opposer à leur utilisation. Une seule adresse pour cela&nbsp;: <a href="mailto:thejammerz64@gmail.com">thejammerz64@gmail.com</a>. Nous répondons dans un délai d'un mois.</p>
@@ -116,12 +211,15 @@
     </div>
   </section>
 
-  <section class="lp-sec">
+  <section class="lp-sec" id="avis-google">
     <div class="container">
       <h2>Avis Google affichés sur le site</h2>
       <p>La page d'accueil affiche des avis publics laissés sur notre fiche Google. Ce sont des contenus déjà publics, republiés tels quels (prénom ou pseudonyme de l'auteur et texte de l'avis). Si vous êtes l'auteur d'un avis et souhaitez qu'il ne soit plus repris ici, écrivez-nous&nbsp;: nous le retirons du site.</p>
     </div>
   </section>
+
+    </div>
+  </div>
 
   <footer class="lp-foot">
     <div class="container">
@@ -129,6 +227,42 @@
       <p>The Jammerz — groupe de musique live funk, soul, blues et rock. Bayonne, Pays Basque, Sud des Landes et Béarn.</p>
     </div>
   </footer>
+
+
+  <!-- Atelier 27/11 : allume l'entree du sommaire de la section en cours de lecture
+       (+ fait avancer la barre de lecture si le CSS ne sait pas le faire). Sans script : tout marche. -->
+  <script>
+  (function () {
+    var liens = [].slice.call(document.querySelectorAll('.jz-sommaire a, .jz-sommaire-mobile a'));
+    var secs = [].slice.call(document.querySelectorAll('.jz-legal .lp-sec[id]'));
+    var vues = {}, cible = null, racine = document.documentElement;
+    function allume(id) {
+      liens.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    function choisir() {
+      if (cible) return allume(cible);                                        // entree cliquee : gardee
+      if (scrollY + innerHeight >= racine.scrollHeight - 4) return allume(secs[secs.length - 1].id); // bas de page
+      for (var i = 0; i < secs.length; i++) if (vues[secs[i].id]) return allume(secs[i].id);
+    }
+    liens.forEach(function (a) { a.addEventListener('click', function () { cible = a.getAttribute('href').slice(1); allume(cible); }); });
+    ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, function () { cible = null; }, { passive: true }); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { vues[e.target.id] = e.isIntersecting; }); choisir();
+      }, { rootMargin: '-100px 0px -55% 0px' });
+      secs.forEach(function (s) { io.observe(s); });
+      addEventListener('scroll', choisir, { passive: true });
+    }
+    var barre = document.querySelector('.jz-lecture');
+    if (barre && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+      racine.classList.add('jz-lecture-js');
+      var maj = function () { var h = racine.scrollHeight - innerHeight; barre.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 1) + ')'; };
+      addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj); maj();
+    }
+  })();
+  </script>
 
 </body>
 </html>

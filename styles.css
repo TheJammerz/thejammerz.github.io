@@ -1793,3 +1793,150 @@ body.menu-ouvert .nav.scrolled {
   .nav .nav-menu.open li { animation: none !important; }
   .nav .nav-menu, .nav .nav-menu.open, .nav .nav-menu::after { transition: none !important; }
 }
+
+/* ====================================================================
+   27. CONTACT EN BILLET + BILLET IMPRIME (atelier esthetique 27/11/2026,
+   carte p-jam-contact-404-legal, variante B). Bloc charge APRES l'existant :
+   il ne fait que surcharger .contact-form (classe .jz-billet) et dessiner
+   la confirmation #toast (.jz-bi). Retirer ce bloc + les classes = avant.
+   ==================================================================== */
+
+/* --- Le formulaire = un billet de concert a remplir ---
+   Talon en haut (mention « Demande de devis »), perforation pointillee,
+   deux encoches demi-rondes a la hauteur de la perforation (mask). */
+.contact-form.jz-billet {
+  --jz-pad: clamp(28px, 4vw, 48px);
+  --jz-talon: 64px;                 /* hauteur du talon = hauteur des encoches */
+  --jz-encoche: 13px;
+  padding: 0 var(--jz-pad) var(--jz-pad);
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #17162e 0%, #121127 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: none;
+  -webkit-mask:
+    radial-gradient(circle var(--jz-encoche) at 0 var(--jz-talon), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--jz-encoche) at 100% var(--jz-talon), #0000 97%, #000) right / 51% 100% no-repeat;
+          mask:
+    radial-gradient(circle var(--jz-encoche) at 0 var(--jz-talon), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--jz-encoche) at 100% var(--jz-talon), #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.jz-billet__talon {
+  height: var(--jz-talon);
+  margin: 0 calc(var(--jz-pad) * -1) 6px;
+  padding: 0 calc(var(--jz-pad) + 4px);
+  display: flex; align-items: center;
+  border-radius: 22px 22px 0 0;
+  border-bottom: 2px dashed rgba(255, 255, 255, .22);
+  background: linear-gradient(90deg, rgba(255, 61, 46, .16), rgba(233, 30, 99, .12) 50%, rgba(123, 44, 191, .18));
+}
+.jz-billet__mention {
+  font-family: var(--f-display);
+  font-size: clamp(13px, 1.4vw, 16px);
+  letter-spacing: .08em; text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+/* Focus : halo rose #e91e63 (5:1 sur le fond du billet) */
+.jz-billet .form-field input:focus,
+.jz-billet .form-field select:focus,
+.jz-billet .form-field textarea:focus {
+  outline: none;
+  border-color: #e91e63;
+  background: rgba(233, 30, 99, .06);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, .35);
+}
+/* Champ invalide APRES saisie : liseré rouge (le message natif du navigateur reste) */
+.jz-billet .form-field input:user-invalid,
+.jz-billet .form-field select:user-invalid,
+.jz-billet .form-field textarea:user-invalid {
+  border-color: #ff3d2e;
+  box-shadow: inset 0 0 0 1px #ff3d2e;
+}
+.jz-billet .form-field input:user-invalid:focus,
+.jz-billet .form-field textarea:user-invalid:focus {
+  box-shadow: inset 0 0 0 1px #ff3d2e, 0 0 0 3px rgba(233, 30, 99, .35);
+}
+
+/* --- Confirmation : le billet « imprime » (remplace l'ancien toast) ---
+   Cache ET illisible hors .show (visibility:hidden) : plus de toast fige
+   possible, meme en capture pleine page. */
+.jz-bi {
+  position: fixed; left: 50%; bottom: 24px; z-index: 9999;
+  width: min(440px, calc(100vw - 16px));
+  transform: translateX(-50%);
+  visibility: hidden; pointer-events: none;
+  transition: visibility 0s linear .6s;          /* se cache a la fin de la remontee */
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .55)) drop-shadow(0 6px 18px rgba(233, 30, 99, .22));
+}
+.jz-bi.show { visibility: visible; pointer-events: auto; transition: none; }
+.jz-bi__fente {                                   /* la fente d'ou sort le billet */
+  position: relative; z-index: 2;
+  height: 8px; margin: 0 -6px;
+  border-radius: 8px;
+  background: #05050c;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .1);
+}
+.jz-bi__papier {
+  position: relative; margin-top: -3px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start;
+  padding: 20px 12px 28px 18px;
+  color: #f4f4f8;
+  background:
+    linear-gradient(90deg, #ff3d2e, #e91e63 50%, #7b2cbf) top / 100% 3px no-repeat,
+    linear-gradient(180deg, #1e1c3c 0%, #16152e 100%);
+  /* bord dentele en bas */
+  -webkit-mask: radial-gradient(circle 6px at 50% 100%, #0000 95%, #000) 0 0 / 14px 100% round no-repeat;
+          mask: radial-gradient(circle 6px at 50% 100%, #0000 95%, #000) 0 0 / 14px 100% round no-repeat;
+  /* sortie de la fente : 600 ms, de haut en bas */
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(-14px);
+  transition: clip-path .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.jz-bi.show .jz-bi__papier { clip-path: inset(0 0 0 0); transform: none; }
+.jz-bi__tampon {                                  /* coche « tamponnee » */
+  display: block; width: 44px; height: 44px;
+  color: #ff5c93;
+  transform: rotate(-12deg);
+  opacity: 0;
+}
+.jz-bi__tampon svg { display: block; width: 100%; height: 100%; }
+.jz-bi.show .jz-bi__tampon { animation: jz-tampon .5s cubic-bezier(.34, 1.56, .64, 1) .55s both; }
+@keyframes jz-tampon {
+  from { opacity: 0; transform: rotate(-12deg) scale(1.8); }
+  to   { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+.jz-bi__corps { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.jz-bi__entete {
+  font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: #b4b4c4;
+}
+.jz-bi__recap {
+  font-size: 15px; font-weight: 700; line-height: 1.4; color: #fff;
+  overflow-wrap: anywhere;
+}
+.jz-bi__recap[hidden] { display: none; }
+.jz-bi__texte { font-size: 14px; font-weight: 600; line-height: 1.45; color: #e4e4ee; }
+.jz-bi__fermer {
+  width: 40px; height: 40px; margin: -8px -4px 0 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: #b4b4c4;
+  transition: color .2s ease, background-color .2s ease;
+}
+.jz-bi__fermer svg { width: 18px; height: 18px; }
+.jz-bi__fermer:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.jz-bi__fermer:focus-visible { outline: 2px solid #fff; outline-offset: 1px; color: #fff; }
+
+@media (max-width: 600px) {
+  .jz-bi { bottom: 8px; width: calc(100vw - 16px); }
+  .jz-bi__tampon { width: 38px; height: 38px; }
+}
+
+/* Reduire les animations : billet affiche d'un coup, sans clip-path ni ressort */
+@media (prefers-reduced-motion: reduce) {
+  .jz-bi, .jz-bi__papier { transition: none; }
+  .jz-bi__papier { clip-path: none; transform: none; }
+  .jz-bi__tampon { opacity: 1; }
+  .jz-bi.show .jz-bi__tampon { animation: none; }
+}

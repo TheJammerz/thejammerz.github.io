@@ -446,20 +446,69 @@ document.addEventListener('DOMContentLoaded', () => {
      Le visiteur clique sur Play du player YouTube natif -> ca part.
      Plus de logique custom de lazy-load qui pouvait casser. */
 
-  /* ---------- 9. CONTACT FORM ---------- */
+  /* ---------- 9. CONTACT FORM ----------
+     Atelier 27/11/2026 (contact B, « billet ») : juste avant l'envoi, un petit
+     recapitulatif de la demande est garde dans sessionStorage (type, date, lieu,
+     prenom + initiale ; JAMAIS l'email, le telephone ni le message). Au retour
+     ?sent=1 de FormSubmit, il est imprime sur le billet de confirmation puis
+     efface. L'envoi lui-meme ne change pas (formulaire classique vers FormSubmit). */
   const form = document.getElementById('contactForm');
   const toast = document.getElementById('toast');
+  const CLE_RECAP = 'jz_recap_devis';
 
-  // Si l'URL contient ?sent=1 (retour Formsubmit), on affiche le toast
+  // Si l'URL contient ?sent=1 (retour Formsubmit), on imprime le billet
   if (window.location.search.includes('sent=1') && toast) {
+    let recap = '';
+    try {
+      recap = sessionStorage.getItem(CLE_RECAP) || '';
+      sessionStorage.removeItem(CLE_RECAP);          // efface des qu'il est affiche
+    } catch (err) { recap = ''; }                     // stockage bloque : billet sans recap
+    const ligne = toast.querySelector('.jz-bi__recap');
+    const texte = toast.querySelector('.jz-bi__texte');
+    const message = texte ? texte.textContent : '';
+    // role="status" : on (re)pose les textes juste APRES l'affichage pour qu'ils soient annonces
+    if (texte) texte.textContent = '';
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 5000);
+    setTimeout(() => {
+      if (ligne && recap) { ligne.textContent = recap.slice(0, 200); ligne.hidden = false; }
+      if (texte) texte.textContent = message;
+    }, 60);
+    let minuteur = null;
+    const surEchap = (e) => { if (e.key === 'Escape' || e.key === 'Esc') fermer(); };
+    function fermer() {
+      clearTimeout(minuteur);
+      toast.classList.remove('show');
+      document.removeEventListener('keydown', surEchap);
+    }
+    minuteur = setTimeout(fermer, 8000);                // 8 s (avant : 5 s) pour lire le recap
+    document.addEventListener('keydown', surEchap);
+    const btnFermer = toast.querySelector('.jz-bi__fermer');
+    if (btnFermer) btnFermer.addEventListener('click', fermer);
     // Nettoie l'URL
     window.history.replaceState({}, '', window.location.pathname);
   }
 
   if (form) {
     form.addEventListener('submit', (e) => {
+      // Recapitulatif minimal pour le billet de confirmation (voir plus haut)
+      try {
+        const val = (n) => ((form.elements[n] && form.elements[n].value) || '').trim();
+        const morceaux = [];
+        const type = val('type_evenement');
+        if (type) morceaux.push(type);
+        const date = val('date_evenement');
+        const jma = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (date) morceaux.push(jma ? jma[3] + '/' + jma[2] + '/' + jma[1] : date);
+        const lieu = val('lieu');
+        if (lieu) morceaux.push(lieu.slice(0, 80));
+        const mots = val('nom').split(/\s+/).filter(Boolean);
+        if (mots.length) morceaux.push(mots.length > 1
+          ? mots[0].slice(0, 40) + ' ' + mots[mots.length - 1].charAt(0).toUpperCase() + '.'
+          : mots[0].slice(0, 40));
+        if (morceaux.length) sessionStorage.setItem(CLE_RECAP, morceaux.join(' · '));
+        else sessionStorage.removeItem(CLE_RECAP);
+      } catch (err) { /* stockage indisponible : le billet s'affichera sans recap */ }
+
       const submitBtn = form.querySelector('button[type="submit"]');
       if (submitBtn) {
         submitBtn.querySelector('span:first-child').textContent = 'Envoi en cours...';
