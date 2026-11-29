@@ -1932,6 +1932,18 @@ body.menu-ouvert .nav.scrolled {
   .jz-bi { bottom: 8px; width: calc(100vw - 16px); }
   .jz-bi__tampon { width: 38px; height: 38px; }
 }
+/* Jamais plus haut que l'ecran (telephone tres zoome + lieu long) : le papier
+   defile au lieu de sortir par le haut ; le haut (tampon, ✕) reste visible. */
+.jz-bi__papier { max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+@supports (height: 100dvh) { .jz-bi__papier { max-height: calc(100dvh - 24px); } }
+/* Ecran tres etroit (390 px zoome a 200 % = 195 px) : tampon et ✕ sur une
+   ligne, le texte dessous sur toute la largeur (plus de mot coupe en deux). */
+@media (max-width: 300px) {
+  .jz-bi__papier { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 16px 8px 24px 12px; }
+  .jz-bi__tampon { grid-column: 1; grid-row: 1; }
+  .jz-bi__fermer { grid-column: 2; grid-row: 1; }
+  .jz-bi__corps  { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* Reduire les animations : billet affiche d'un coup, sans clip-path ni ressort */
 @media (prefers-reduced-motion: reduce) {
