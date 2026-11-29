@@ -159,8 +159,11 @@ body { overflow-x: clip; }
   align-items: flex-start;
   gap: 8px;
 }
-.lp-tile__titre {
+/* .lp-bento devant : le style en ligne de chaque page (.lp-sec p = gris, marge 16 px, 780 px max)
+   est plus fort que .lp-tile__titre seul ; ici le titre reste blanc, sans marge ni largeur max */
+.lp-bento .lp-tile__titre {
   margin: 0;
+  max-width: none;
   font-family: 'Anton', "Anton repli", sans-serif;
   font-weight: 400;
   font-size: clamp(26px, 2.8vw, 40px);
