@@ -120,7 +120,16 @@ document.addEventListener('DOMContentLoaded', () => {
       navMenu.classList.add('open');
       navBurger.setAttribute('aria-expanded', 'true');
       navBurger.setAttribute('aria-label', 'Fermer le menu');
-      if (liensPanneau[0]) liensPanneau[0].focus({ preventScroll: true });
+      if (liensPanneau[0]) {
+        liensPanneau[0].focus({ preventScroll: true });
+        // filet (corrections 3) : si le lien n'etait pas encore visible (visibilite
+        // en transition), le focus a echoue : on le repose a l'image suivante
+        if (document.activeElement !== liensPanneau[0]) {
+          requestAnimationFrame(() => {
+            if (estOuvert() && document.activeElement !== liensPanneau[0]) liensPanneau[0].focus({ preventScroll: true });
+          });
+        }
+      }
     }
 
     // suite() : appelee une fois le cercle referme (defilement vers la section)
