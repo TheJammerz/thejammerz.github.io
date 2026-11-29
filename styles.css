@@ -1722,21 +1722,24 @@ body .lp-foot { padding-bottom: 96px; }
 .nav .nav-menu a:not(.nav-cta):hover,
 .nav .nav-menu a:not(.nav-cta):focus-visible { color: #fff; }
 .nav .nav-menu a.active:not(.nav-cta) { color: #fff; }
-/* Focus clavier : anneau blanc 2 px dessine par ::before (corrections 3, 29/11).
+/* Focus clavier : anneau blanc 2 px porte par un ::before (corrections 3, 29/11).
    Entre le bas des lettres d'une ligne et l'accent (A / E) de la suivante, Anton
    ne laisse que 0,10 em : les traits haut et bas de l'anneau passent au MILIEU de
    cet espace (0,045 em au-dessus de chaque bord de boite) et ne touchent ni les
    mots voisins ni les accents du mot. (outline-offset est le meme des 4 cotes :
-   6 px mordait sur les voisins, -2 px sur ses propres accents.) */
+   6 px sur le lien mordait sur les voisins, -2 px sur ses propres accents.)
+   Le ::before reste DANS la boite du lien ; l'anneau = son outline (6 px d'ecart
+   + 2 px de trait = 8 px autour), qui ne compte pas dans le debordement. */
 .nav .nav-menu a:not(.nav-cta):focus-visible { outline: none; }
 .nav .nav-menu a:not(.nav-cta):focus-visible::before {
   content: ''; position: absolute; pointer-events: none;
-  top: calc(-.045em - 1px); bottom: calc(.045em - 1px); left: -8px; right: -8px;
-  border: 2px solid #fff; border-radius: 6px;
+  left: 0; right: 0; top: calc(7px - .045em); bottom: calc(7px + .045em);
+  outline: 2px solid #fff; outline-offset: 6px;
+  border-radius: 1px;            /* coins de l'anneau arrondis (~8 px) */
 }
 /* FAQ : la queue du Q descend jusqu'a 0,015 em du bas de la boite ; le trait bas
    passe donc dessous (Reserver est a 24-32 px plus bas) */
-.nav .nav-menu a[href="#faq"]:not(.nav-cta):focus-visible::before { bottom: calc(-.06em - 1px); }
+.nav .nav-menu a[href="#faq"]:not(.nav-cta):focus-visible::before { bottom: calc(7px - .06em); }
 /* Trait degrade 2 px sous le mot de la section visible (l'ancien trait de survol est coupe) */
 .nav .nav-menu a:not(.nav-cta)::after {
   left: 0; right: auto; bottom: .02em; width: 64px; height: 2px;
