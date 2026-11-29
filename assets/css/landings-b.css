@@ -212,6 +212,11 @@ body { overflow-x: clip; }
   }
   /* a 44 px, la queue du Q d'Anton frole les accents de la ligne suivante : un peu plus d'air */
   .lp-hero.lp-hero--photo h1 { line-height: 1.24; }
+  /* tres petit ecran ou gros zoom (ex. 390 px a 200 % = 195 px) : un mot long (« D'ENTREPRISE ») en 44 px
+     depassait du hero et etait coupe ; ici le titre suit la largeur (43 px a 320, 40 px a 296, 28 px mini) */
+  @media (max-width: 339px) {
+    .lp-hero.lp-hero--photo h1 { font-size: max(28px, 13.5vw); }
+  }
   .lp-bento {
     grid-template-columns: 1fr;
     grid-template-rows: none;
