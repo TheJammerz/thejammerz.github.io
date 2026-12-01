@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Questions fréquentes — réserver The Jammerz, groupe live</title>
+  <meta name="description" content="Tarifs, sono, durée, villes, répertoire, mariage, soirée d’entreprise, jam session : toutes les réponses pour réserver The Jammerz, groupe live de Bayonne.">
+  <meta name="author" content="The Jammerz">
+  <meta name="theme-color" content="#0A0A14">
+  <link rel="canonical" href="https://thejammerz.com/faq/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Jammerz">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://thejammerz.com/faq/">
+  <meta property="og:title" content="Questions fréquentes — réserver The Jammerz">
+  <meta property="og:description" content="Tarifs, sono, durée, villes, répertoire, mariage, soirée d’entreprise, jam session : toutes les réponses pour réserver The Jammerz, groupe live de Bayonne.">
+  <meta property="og:image" content="https://thejammerz.com/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Questions fréquentes — réserver The Jammerz, groupe live">
+  <meta name="twitter:description" content="Tarifs, sono, durée, villes, répertoire, mariage, soirée d’entreprise, jam session : toutes les réponses pour réserver The Jammerz, groupe live de Bayonne.">
+  <meta name="twitter:image" content="https://thejammerz.com/assets/images/og-image.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Polices chargees SANS bloquer l affichage : media="print" les sort du
+       chemin critique, onload les remet en jeu. Le saut visuel a l arrivee
+       des polices est neutralise par les replis a metriques calees
+       (@font-face "Anton repli" / "Montserrat repli" dans styles.css). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&family=Montserrat:wght@300;400;500;600;700;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&family=Montserrat:wght@300;400;500;600;700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    /* Page autonome : aucun JS, donc rien qui depende de GSAP ni du loader. */
+    .lp-nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,20,.88);
+              backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .lp-nav-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px;
+                    display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .lp-nav img { height: 44px; width: auto; }
+    .lp-hero { padding: 84px 0 56px; text-align: center; }
+    .lp-hero h1 { font-family: 'Anton', "Anton repli", sans-serif; font-weight: 400; letter-spacing: .5px;
+                  font-size: clamp(30px, 5.4vw, 60px); line-height: 1.08; margin-bottom: 20px; }
+    .lp-hero p.lead { max-width: 720px; margin: 0 auto 30px; color: var(--c-text-dim);
+                      font-size: clamp(16px, 1.9vw, 19px); }
+    .lp-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .lp-sec { padding: 52px 0; border-top: 1px solid rgba(255,255,255,.07); }
+    .lp-sec h2 { font-family: 'Anton', "Anton repli", sans-serif; font-weight: 400;
+                 font-size: clamp(22px, 3.4vw, 34px); margin-bottom: 20px; line-height: 1.15; }
+    .lp-sec h3 { font-size: clamp(16px, 2vw, 19px); margin-bottom: 8px; }
+    .lp-sec p, .lp-sec li { color: var(--c-text-dim); }
+    .lp-sec p { margin-bottom: 16px; max-width: 780px; }
+    .lp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .lp-box { padding: 26px 22px; border-radius: var(--radius-lg);
+              background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); }
+    .lp-box .price { font-family: 'Anton', "Anton repli", sans-serif; font-size: 26px; color: var(--c-pink); margin-top: 10px; }
+    .lp-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .lp-list li { padding-left: 22px; position: relative; }
+    .lp-list li::before { content: '\25B8'; position: absolute; left: 0; color: var(--c-pink); }
+    .lp-villes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .lp-villes span { padding: 7px 15px; border-radius: 999px; font-size: 14px;
+                      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }
+    .lp-foot { padding: 40px 0 56px; border-top: 1px solid rgba(255,255,255,.07);
+               color: var(--c-text-dim); font-size: 14px; }
+    .lp-foot a { color: var(--c-pink); text-decoration: underline; }
+    .lp-more { display: inline-block; color: var(--c-text-dim); font-size: 14px; }
+    .lp-more:hover { color: var(--c-pink); }
+  
+    /* FAQ visible : un FAQPage dont le texte n'est pas a l'ecran est interdit
+       par Google. Meme markup <details> que l'accueil, style des .lp-*. */
+    .lp-faq { display: grid; gap: 12px; max-width: 820px; }
+    .lp-faq details { border-radius: var(--radius); background: rgba(255,255,255,.03);
+                      border: 1px solid rgba(255,255,255,.08); }
+    .lp-faq summary { padding: 15px 20px; cursor: pointer; list-style: none;
+                      display: flex; gap: 12px; align-items: baseline; }
+    .lp-faq summary::-webkit-details-marker { display: none; }
+    .lp-faq summary::before { content: '+'; color: var(--c-pink); flex: none;
+                              font-family: 'Anton', "Anton repli", sans-serif; font-size: 20px; }
+    .lp-faq details[open] summary::before { content: '–'; }
+    .lp-faq summary h3 { margin: 0; font-size: clamp(15px, 1.9vw, 17px); }
+    .lp-faq .rep { padding: 0 20px 16px 44px; }
+    .lp-faq .rep p { margin: 0; max-width: none; }
+  
+    /* Fiche d'identite (a-propos) : meme langage visuel que .lp-box */
+    .lp-id { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 0; max-width: 820px;
+             border-radius: var(--radius-lg); overflow: hidden;
+             background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); }
+    .lp-id dt, .lp-id dd { padding: 13px 20px; border-top: 1px solid rgba(255,255,255,.07); margin: 0; }
+    .lp-id dt:first-of-type, .lp-id dd:first-of-type { border-top: 0; }
+    .lp-id dt { color: var(--c-pink); font-weight: 600; font-size: 14px; letter-spacing: .3px; }
+    .lp-id dd { color: var(--c-text-dim); }
+    .lp-id a, .lp-sec p a:not(.btn):not(.lp-more), .lp-list a { color: var(--c-pink); text-decoration: underline; }
+    @media (max-width: 560px) {
+      .lp-id { grid-template-columns: 1fr; }
+      .lp-id dt { padding-bottom: 2px; }
+      .lp-id dd { border-top: 0; padding-top: 2px; }
+    }
+    .lp-faq-cat { font-family: 'Anton', "Anton repli", sans-serif; font-weight: 400; font-size: clamp(18px, 2.4vw, 22px);
+                  color: var(--c-pink); margin: 30px 0 12px; letter-spacing: .4px; }
+    .lp-faq-cat:first-child { margin-top: 0; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thejammerz.com/faq/#page",
+      "url": "https://thejammerz.com/faq/",
+      "name": "Questions frequentes - The Jammerz, groupe live de Bayonne",
+      "description": "Tarifs, sono, durée, villes, répertoire, mariage, soirée d’entreprise, jam session : toutes les réponses pour réserver The Jammerz, groupe live de Bayonne.",
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@id": "https://thejammerz.com/#site"
+      },
+      "about": {
+        "@id": "https://thejammerz.com/#groupe"
+      },
+      "primaryImageOfPage": "https://thejammerz.com/assets/images/og-image.jpg",
+      "dateModified": "2026-12-01",
+      "breadcrumb": {
+        "@id": "https://thejammerz.com/faq/#fil"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thejammerz.com/faq/#fil",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://thejammerz.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Questions fréquentes"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thejammerz.com/faq/#faq",
+      "isPartOf": {
+        "@id": "https://thejammerz.com/faq/#page"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien coûte The Jammerz pour un concert en bar ou en restaurant ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre 500 € et 1 500 € pour un concert en bar, en restaurant ou en soirée ouverte au public, selon la durée et le format. Voir la page concerts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte un groupe de musique pour un mariage au Pays Basque ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour un mariage ou un événement privé, comptez entre 500 € et 1 900 € pour 1 h à 4 h de live à cinq musiciens. En format acoustique solo ou duo, c’est 400 €. Une soirée complète de 5 h à 6 h se chiffre sur devis. Voir la page mariage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte un groupe pour une soirée d’entreprise ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les soirées d’entreprise entrent dans la formule « Mariage / Événement privé » : entre 500 € et 1 900 € selon la durée et le format, avec les cinq musiciens. Voir la page soirée d’entreprise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Y a-t-il des frais de déplacement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, au-delà de 20 km de Bayonne : 8 € par kilomètre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment demander un devis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Par le formulaire de contact, par mail à thejammerz64@gmail.com ou sur WhatsApp au 06 71 85 75 24. Précisez la date, le lieu et la durée souhaitée : c’est ce qui nous permet de chiffrer. Réponse sous 24 h."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il louer une sono ? Fournissez-vous le matériel de son ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous n’avez rien à louer : on vient avec notre propre matériel de son. Le groupe a sa sono et beaucoup d’enceintes, et on gère la sonorisation du début à la fin. De votre côté, il faut juste un accès au lieu pour décharger et des prises de courant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de temps jouez-vous ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nos prestations vont de 1 h à 4 h de live, découpées en sets selon le déroulé de votre soirée. Pour tenir une soirée complète de 5 h à 6 h, c’est possible : la prestation est alors chiffrée sur devis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de musiciens y a-t-il dans le groupe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cinq : Quentin à la basse et au chant, Thomas à la guitare soliste, Tristan à la batterie, Andrea au chant et Camilo au saxophone (en invité). Un format acoustique réduit, en solo ou en duo, est aussi possible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels styles de musique jouez-vous ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Funk, soul, blues et rock, avec un gros travail sur le groove. Les cinq musiciens viennent d’horizons différents — jazz, funk, musiques latines, rock, électro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est votre répertoire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nous sommes un groupe de reprises. Au programme : Stevie Wonder, James Brown, Aretha Franklin, Chic, Sharon Jones, Lenny Kravitz, Jamiroquai, Queen, Bruno Mars, Jimi Hendrix, Chuck Berry, les Blues Brothers… Le répertoire complet, en deux sets, est publié sur la page d’accueil et tenu à jour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Organisez-vous des jam sessions / scènes ouvertes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui : tous styles de musique, tous instruments. L’entrée est gratuite, la sono et le backline sont fournis, des instruments sont disponibles sur place et chacun peut aussi venir avec le sien. Un niveau minimum est demandé pour monter sur scène. Vous avez un bar ou une salle ? On organise et on anime la jam chez vous, entre 400 € et 700 €. Voir la page jam session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dans quelles villes du Pays Basque et des Landes vous déplacez-vous ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nous partons de Bayonne et jouons dans un rayon d’environ 1 h 30 de route : tout le Pays Basque (Anglet, Biarritz, Bidart, Saint-Jean-de-Luz, Hendaye, Cambo-les-Bains, Espelette, Saint-Jean-Pied-de-Port…) et tout le Sud des Landes (Tarnos, Ondres, Capbreton, Hossegor, Seignosse, Soustons, Saint-Vincent-de-Tyrosse, Dax, Peyrehorade…). Le Béarn et le cœur des Landes aussi : environ 55 min pour Orthez, 1 h 10 pour Pau, 1 h 15 pour Mont-de-Marsan. Plus loin, comme Oloron, sur demande. Toutes les villes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où est basé le groupe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "À Bayonne (64100), dans les Pyrénées-Atlantiques. The Jammerz est une association loi 1901 déclarée à Bayonne en 2026. Qui sommes-nous."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <nav class="lp-nav">
+    <div class="lp-nav-inner">
+      <a href="/" aria-label="The Jammerz - retour accueil">
+        <img src="/assets/images/logo-nav.webp" alt="The Jammerz" width="140" height="112">
+      </a>
+      <a href="/#contact" class="btn btn-primary">Demander un devis</a>
+    </div>
+  </nav>
+
+  <header class="lp-hero">
+    <div class="container">
+      <h1>Questions <span class="accent">fréquentes</span></h1>
+      <p class="lead">Tarifs, sono, durée, villes, répertoire : tout ce qu’on nous demande avant de réserver The Jammerz, groupe live funk, soul, blues et rock de Bayonne.</p>
+      <div class="lp-cta">
+        <a href="/#contact" class="btn btn-primary">Demander un devis</a>
+        <a href="/#tarifs" class="btn btn-ghost">Voir les prestations</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="lp-sec" id="faq">
+    <div class="container">
+      <h2>Réserver The Jammerz : les réponses</h2>
+      <div class="lp-faq">
+        <p class="lp-faq-cat">Tarifs et réservation</p>
+        <details>
+          <summary><h3>Combien coûte The Jammerz pour un concert en bar ou en restaurant ?</h3></summary>
+          <div class="rep"><p>Entre 500 € et 1 500 € pour un concert en bar, en restaurant ou en soirée ouverte au public, selon la durée et le format. Voir la page <a href="/concerts/">concerts</a>.</p></div>
+        </details>
+        <details>
+          <summary><h3>Combien coûte un groupe de musique pour un mariage au Pays Basque ?</h3></summary>
+          <div class="rep"><p>Pour un mariage ou un événement privé, comptez entre 500 € et 1 900 € pour 1 h à 4 h de live à cinq musiciens. En format acoustique solo ou duo, c’est 400 €. Une soirée complète de 5 h à 6 h se chiffre sur devis. Voir la page <a href="/mariage/">mariage</a>.</p></div>
+        </details>
+        <details>
+          <summary><h3>Combien coûte un groupe pour une soirée d’entreprise ?</h3></summary>
+          <div class="rep"><p>Les soirées d’entreprise entrent dans la formule « Mariage / Événement privé » : entre 500 € et 1 900 € selon la durée et le format, avec les cinq musiciens. Voir la page <a href="/soiree-entreprise/">soirée d’entreprise</a>.</p></div>
+        </details>
+        <details>
+          <summary><h3>Y a-t-il des frais de déplacement ?</h3></summary>
+          <div class="rep"><p>Oui, au-delà de 20 km de Bayonne : 8 € par kilomètre.</p></div>
+        </details>
+        <details>
+          <summary><h3>Comment demander un devis ?</h3></summary>
+          <div class="rep"><p>Par le <a href="/#contact">formulaire de contact</a>, par mail à thejammerz64@gmail.com ou sur WhatsApp au 06 71 85 75 24. Précisez la date, le lieu et la durée souhaitée : c’est ce qui nous permet de chiffrer. Réponse sous 24 h.</p></div>
+        </details>
+        <p class="lp-faq-cat">Sur place</p>
+        <details>
+          <summary><h3>Faut-il louer une sono ? Fournissez-vous le matériel de son ?</h3></summary>
+          <div class="rep"><p>Vous n’avez rien à louer : on vient avec notre propre matériel de son. Le groupe a sa sono et beaucoup d’enceintes, et on gère la sonorisation du début à la fin. De votre côté, il faut juste un accès au lieu pour décharger et des prises de courant.</p></div>
+        </details>
+        <details>
+          <summary><h3>Combien de temps jouez-vous ?</h3></summary>
+          <div class="rep"><p>Nos prestations vont de 1 h à 4 h de live, découpées en sets selon le déroulé de votre soirée. Pour tenir une soirée complète de 5 h à 6 h, c’est possible : la prestation est alors chiffrée sur devis.</p></div>
+        </details>
+        <details>
+          <summary><h3>Combien de musiciens y a-t-il dans le groupe ?</h3></summary>
+          <div class="rep"><p>Cinq : Quentin à la basse et au chant, Thomas à la guitare soliste, Tristan à la batterie, Andrea au chant et Camilo au saxophone (en invité). Un format acoustique réduit, en solo ou en duo, est aussi possible.</p></div>
+        </details>
+        <p class="lp-faq-cat">Musique</p>
+        <details>
+          <summary><h3>Quels styles de musique jouez-vous ?</h3></summary>
+          <div class="rep"><p>Funk, soul, blues et rock, avec un gros travail sur le groove. Les cinq musiciens viennent d’horizons différents — jazz, funk, musiques latines, rock, électro.</p></div>
+        </details>
+        <details>
+          <summary><h3>Quel est votre répertoire ?</h3></summary>
+          <div class="rep"><p>Nous sommes un groupe de reprises. Au programme : Stevie Wonder, James Brown, Aretha Franklin, Chic, Sharon Jones, Lenny Kravitz, Jamiroquai, Queen, Bruno Mars, Jimi Hendrix, Chuck Berry, les Blues Brothers… Le <a href="/#repertoire">répertoire complet</a>, en deux sets, est publié sur la page d’accueil et tenu à jour.</p></div>
+        </details>
+        <details>
+          <summary><h3>Organisez-vous des jam sessions / scènes ouvertes ?</h3></summary>
+          <div class="rep"><p>Oui : tous styles de musique, tous instruments. L’entrée est gratuite, la sono et le backline sont fournis, des instruments sont disponibles sur place et chacun peut aussi venir avec le sien. Un niveau minimum est demandé pour monter sur scène. Vous avez un bar ou une salle ? On organise et on anime la jam chez vous, entre 400 € et 700 €. Voir la page <a href="/jam-session/">jam session</a>.</p></div>
+        </details>
+        <p class="lp-faq-cat">Zone</p>
+        <details>
+          <summary><h3>Dans quelles villes du Pays Basque et des Landes vous déplacez-vous ?</h3></summary>
+          <div class="rep"><p>Nous partons de Bayonne et jouons dans un rayon d’environ 1 h 30 de route : tout le Pays Basque (Anglet, Biarritz, Bidart, Saint-Jean-de-Luz, Hendaye, Cambo-les-Bains, Espelette, Saint-Jean-Pied-de-Port…) et tout le Sud des Landes (Tarnos, Ondres, Capbreton, Hossegor, Seignosse, Soustons, Saint-Vincent-de-Tyrosse, Dax, Peyrehorade…). Le Béarn et le cœur des Landes aussi : environ 55 min pour Orthez, 1 h 10 pour Pau, 1 h 15 pour Mont-de-Marsan. Plus loin, comme Oloron, sur demande. <a href="/zones/">Toutes les villes</a>.</p></div>
+        </details>
+        <details>
+          <summary><h3>Où est basé le groupe ?</h3></summary>
+          <div class="rep"><p>À Bayonne (64100), dans les Pyrénées-Atlantiques. The Jammerz est une association loi 1901 déclarée à Bayonne en 2026. <a href="/a-propos/">Qui sommes-nous</a>.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="container">
+      <h2>Réserver le groupe</h2>
+      <p>Dites-nous la <strong>date</strong>, le <strong>lieu</strong> et la <strong>durée</strong> souhaitée : c’est ce qui nous permet de chiffrer précisément. Réponse sous 24 h.</p>
+      <div class="lp-cta" style="justify-content:flex-start">
+        <a href="/#contact" class="btn btn-primary">Demander un devis</a>
+        <a href="mailto:thejammerz64@gmail.com" class="btn btn-ghost">thejammerz64@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="container">
+      <p><a href="/concerts/">Groupe pour concert live</a> · <a href="/mariage/">Groupe pour mariage</a> · <a href="/soiree-entreprise/">Groupe pour soirée d’entreprise</a> · <a href="/sud-landes/">Groupe dans le Sud des Landes</a> · <a href="/zones/">Toutes les villes où l’on joue</a></p>
+      <p><a href="/a-propos/">Qui sommes-nous</a> · <a href="/faq/">Toutes les questions fréquentes</a> · <a href="/jam-session/">Jam session / scène ouverte</a></p>
+      <p><a href="/">← Retour à l'accueil</a> · <a href="/#agenda">Prochaines dates</a> · <a href="/#tarifs">Toutes les prestations</a></p>
+      <p>The Jammerz — groupe de musique live funk, soul, blues et rock. Bayonne, Pays Basque, Sud des Landes et Béarn.</p>
+    </div>
+  </footer>
+
+
+  <!-- Bouton WhatsApp flottant -->
+  <a class="wa-float" href="https://wa.me/33671857524?text=Bonjour%20%21%20Je%20vous%20%C3%A9cris%20depuis%20votre%20site%20%3A%20j%E2%80%99ai%20une%20question."
+     target="_blank" rel="noopener"
+     aria-label="Écrire à The Jammerz sur WhatsApp">
+    <span class="wa-float__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.79 9.79 0 0 1-1.5-5.22C2.24 6.6 6.64 2.2 12.06 2.2c2.62 0 5.08 1.02 6.93 2.88a9.74 9.74 0 0 1 2.87 6.93c0 5.42-4.4 9.79-9.81 9.79zM20.52 3.49A11.72 11.72 0 0 0 12.05.01C5.52.01.21 5.32.21 11.85c0 2.09.55 4.13 1.59 5.93L.11 24l6.36-1.67a11.83 11.83 0 0 0 5.58 1.42h.01c6.53 0 11.84-5.31 11.84-11.84 0-3.17-1.23-6.14-3.38-8.42z"/></svg>
+    </span>
+    <span class="wa-float__txt">WhatsApp</span>
+  </a>
+</body>
+</html>

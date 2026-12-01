@@ -329,6 +329,26 @@ def place_jsonld(location: str) -> dict:
     return {"@type": "Place", "name": parts[0], "address": adresse}
 
 
+def event_name(summary: str, lieu: str) -> str:
+    """Nom public de l'evenement pour le JSON-LD (Google, IA).
+
+    Le titre de l'agenda est une etiquette interne (« CONCERT DUO : Marche de
+    Noel de Sabres », « Concert - Guinguette Dax ») : on retire le prefixe
+    « CONCERT ... : » / « Concert - » et la mention du groupe, puis on nomme le
+    groupe. Jamais d'ajout d'information : le titre nettoye, ou le lieu.
+    """
+    s = (summary or "").strip()
+    jam = re.search(r"\bjam\b|sc[eè]ne\s+ouverte", s, re.I)
+    s = re.sub(r"^\s*(concert|live)(\s+duo)?\s*[:\-–]\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*(concert|live)\s+", "", s, flags=re.I)
+    s = re.sub(r"\s*[:\-–]?\s*(the\s+)?jammerz\s*$", "", s, flags=re.I)
+    s = re.sub(r"^(the\s+)?jammerz\s*[:\-–]?\s*", "", s, flags=re.I).strip()
+    s = s or lieu or "live"
+    if jam:
+        return "Jam session avec The Jammerz - " + s
+    return "The Jammerz en concert - " + s
+
+
 def render_events_jsonld(events: list[dict]) -> str:
     """Balisage MusicEvent des dates a venir.
 
@@ -345,16 +365,28 @@ def render_events_jsonld(events: list[dict]) -> str:
             print("[agenda] pas de balisage (lieu absent) : " + ev["summary"],
                   file=sys.stderr)
             continue
+        lieu = ev["location"].split(",")[0].strip()
+        place = place_jsonld(ev["location"])
+        ville = (place.get("address") or {}).get("addressLocality") or ""
+        ou = lieu + (", " + ville if ville and ville.lower() not in lieu.lower() else "")
+        nom = event_name(ev["summary"], lieu)
+        quoi = ("Jam session / scène ouverte animée par The Jammerz"
+                if nom.startswith("Jam") else
+                "Concert live de The Jammerz, groupe funk, soul, blues et rock de Bayonne")
         node = {
             "@type": "MusicEvent",
-            "name": ev["summary"] or "Concert de The Jammerz",
+            "name": nom,
+            "description": quoi + ". Lieu : " + ou + ".",
             "startDate": iso_paris(ev["start"], ev["all_day"]),
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "url": "https://thejammerz.com/#agenda",
             "image": "https://thejammerz.com/assets/images/og-image.jpg",
-            "location": place_jsonld(ev["location"]),
-            "performer": {"@id": "https://thejammerz.com/#groupe"},
+            "location": place,
+            "performer": {"@type": "MusicGroup",
+                          "@id": "https://thejammerz.com/#groupe",
+                          "name": "The Jammerz",
+                          "url": "https://thejammerz.com/"},
         }
         if ev["end"] is not None:
             node["endDate"] = iso_paris(ev["end"], ev["all_day"])

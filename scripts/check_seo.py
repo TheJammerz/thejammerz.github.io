@@ -81,7 +81,8 @@ PAGES_ATTENDUES = tuple(BASE + p for p in (
     "zones/anglet/", "zones/tarnos/", "zones/biarritz/", "zones/saint-jean-de-luz/",
     "zones/capbreton/", "zones/cambo-les-bains/", "zones/hossegor/",
     "zones/saint-vincent-de-tyrosse/", "zones/hendaye/", "zones/soustons/", "zones/dax/",
-    "zones/orthez/", "zones/pau/", "zones/mont-de-marsan/"))
+    "zones/orthez/", "zones/pau/", "zones/mont-de-marsan/",
+    "a-propos/", "faq/", "jam-session/"))
 # Fichiers texte publiés où l'ancienne adresse ne doit jamais réapparaître.
 _EXT_TEXTE = (".html", ".htm", ".js", ".mjs", ".css", ".txt", ".xml", ".json",
               ".webmanifest", ".md", ".svg")
