@@ -1157,7 +1157,7 @@ body .lp-foot { padding-bottom: 96px; }
 
 /* --- Logo hero : néon pulsé --- */
 .hero-logo {
-  animation: heroFloat 6s ease-in-out infinite, heroNeon 1.7s ease-in-out infinite;
+  animation: heroFloat 6s ease-in-out infinite, heroNeon 3.6s ease-in-out infinite; /* 05/12 : 1.7s -> 3.6s, « néon pulsé plus calmement » (Quentin) */
 }
 @keyframes heroNeon {
   0%, 55%, 100% { filter: drop-shadow(0 30px 80px rgba(255,61,46,.4)) drop-shadow(0 0 12px rgba(233,30,99,.25)); }
