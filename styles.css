@@ -1973,3 +1973,21 @@ body.menu-ouvert .nav.scrolled {
   .jz-bi__tampon { opacity: 1; }
   .jz-bi.show .jz-bi__tampon { animation: none; }
 }
+
+/* ====================================================================
+   28. TITRES DE SECTION ALIGNES (atelier esthetique, nuit du 05/12/2026,
+   remarque de Quentin sur p-jam-accueil-menu : « chaque titre de section
+   est mal place par rapport a la ligne ecrite en petit juste dessus »).
+   Cause : le titre porte data-reveal, donc la regle 19
+   (.gsap-ready [data-reveal] { transform: translateY(40px) }) le visait
+   aussi ; son entree 3D (app.js) finit par clearProps:'transform', ce qui
+   rendait la main a la regle 19 : le titre restait 40 px trop bas, loin du
+   « — 07 — » et colle au sous-titre. On remet le titre a sa place une fois
+   l'entree jouee, et on recentre le « — 07 — » (l'espacement des lettres
+   ajoute un blanc a droite du dernier tiret, qui le decalait a gauche).
+   ==================================================================== */
+.gsap-ready .section-title[data-reveal] { transform: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gsap-ready .section-title[data-reveal]:hover { transform: rotateX(-10deg) translateY(-4px); }
+}
+.section-num { padding-left: 0.3em; }
